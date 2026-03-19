@@ -1,0 +1,1225 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JobSnap - Find Jobs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Jost:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300,0,0&icon_names=campaign,directions_car,group_search,health_and_safety,monitoring,rocket,stylus_fountain_pen,support_agent,terminal"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      xintegrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86PD6Bpq+2A5qL/0U8fO3y5Q=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+      .hidden {
+        display: none !important;
+      }
+      .slideshow-container.is-filtering {
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 30px; 
+        padding-top: 60px;
+      }
+      .slideshow-container.is-filtering .slide,
+      .slideshow-container.is-filtering .lorem-section {
+        display: contents;
+      }
+      
+      .slideshow-container.is-filtering .job1-container {
+        width: 100%; 
+        height: auto; 
+        font-size: 0.9em;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bottom-bar">
+      <div class="bottom-bar__content-second">
+        <a href="Index.html" class="logo-index">
+          <img
+            class="logo__img-second"
+            src="Images/Logos/cropped-transimage.png"
+            alt="logo-index"
+          />
+        </a>
+        <nav class="nav-second">
+          <ul class="nav__list-second">
+            <li class="nav__item">
+              <a class="nav__link" href="Index.html">Home</a>
+            </li>
+            <li class="nav__item">
+              <a class="nav__link" href="Find-Jobs.html">Find Jobs</a>
+            </li>
+            <li class="nav__item">
+              <a class="nav__link" href="About-Us.html">About</a>
+            </li>
+            <li class="nav__item">
+              <a class="nav__link" href="Contact-Us.html">Contact</a>
+            </li>
+            <li class="nav__item">
+              <div class="login-register-second">
+                <a href="Login-Register.html">Login/Register</a>
+              </div>
+            </li>
+            <li class="nav__item">
+              <a class="btn" href="#"></a>
+            </li>
+          </ul>
+        </nav>
+        <div class="hamburger-second">
+          <div class="bar-second"></div>
+          <div class="bar-second"></div>
+          <div class="bar-second"></div>
+        </div>
+      </div>
+    </div>
+    <div class="all-login">
+      <div class="login-register-container">
+        <h3>Find Jobs</h3>
+      </div>
+      <div class="login-register-context">
+        <a href="Index.html"><p>Home /</p></a>
+        <p>Find Jobs</p>
+      </div>
+    </div>
+
+    <div class="min-h-screen p-20" style="background-color: #fdfdfd">
+      <div class="max-w-7xl mx-auto">
+        <div class="filter-bar">
+          <div class="dropdown">
+            <button id="sortBtn" class="dropdown-btn">
+              <span>Sort by (Default)</span>
+              <svg
+                class="w-4 h-4 ml-2"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewBox="0 0 24 25"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M19 9l-7 7-7-7"
+                ></path>
+              </svg>
+            </button>
+            <div id="sortDropdown" class="dropdown-content hidden">
+              <div data-value="default">Sort by (Default)</div>
+              <div data-value="newest">Newest</div>
+              <div data-value="oldest">Oldest</div>
+            </div>
+          </div>
+          <div class="dropdown">
+            <button id="perPageBtn" class="dropdown-btn">
+              <span>6 Per Page</span>
+              <svg
+                class="w-4 h-4 ml-2"
+                fill="none"
+                stroke="currentColor"
+                stroke-width="2"
+                viewBox="0 0 24 25"
+              >
+                <path
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  d="M19 9l-7 7-7-7"
+                ></path>
+              </svg>
+            </button>
+            <div id="perPageDropdown" class="dropdown-content hidden">
+              <div data-value="6">6 Per Page</div>
+              <div data-value="all">All</div>
+            </div>
+          </div>
+        </div>
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-6">
+          <div
+            class="bg-customBg shadow-lg rounded-lg p-6 md:col-span-1 self-start sticky top-24"
+            style="background-color: #eff4fc"
+          >
+            <h2 class="text-xl font-semibold text-gray-800 mb-4">
+              Search by Keywords
+            </h2>
+
+            <label class="block mb-2 text-sm font-medium text-gray-700"
+              >Keywords</label
+            >
+            <input
+              type="text"
+              id="keyword"
+              placeholder="Job title, keywords..."
+              class="w-full border rounded-lg px-3 py-2 mb-4 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              aria-label="Search keywords"
+            />
+
+            <label class="block mb-2 text-sm font-medium text-gray-700"
+              >Location</label
+            >
+            <input
+              type="text"
+              id="location"
+              placeholder="City or postcode"
+              class="w-full border rounded-lg px-3 py-2 mb-2 focus:outline-none focus:ring-2 focus:ring-blue-500"
+              aria-label="City or postcode"
+            />
+
+            <div class="relative mb-4">
+              <label class="block mb-2 text-sm font-medium text-gray-700"
+                >Category</label
+              >
+              <input type="hidden" id="category" value="" />
+              <button
+                id="categoryDropdownBtn"
+                class="w-full border rounded-lg text-left bg-white"
+              >
+                <span id="selectedCategory">All Categories</span>
+                <svg
+                  class="w-4 h-4 inline-block float-right mt-1"
+                  fill="none"
+                  stroke="currentColor"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    stroke-width="2"
+                    d="M19 9l-7 7-7-7"
+                  />
+                </svg>
+              </button>
+
+              <div
+                id="categoryDropdown"
+                class="absolute z-10 w-full bg-white rounded-lg shadow-lg max-h-40 overflow-y-auto hidden"
+              >
+                <div
+                  class="hover:bg-gray-100 px-3 py-1 cursor-pointer"
+                  data-value=""
+                >
+                  All Categories
+                </div>
+                <div
+                  class="hover:bg-gray-100 px-3 py-1 cursor-pointer"
+                  data-value="accounting-finance"
+                >
+                  Accounting / Finance
+                </div>
+                <div
+                  class="hover:bg-gray-100 px-3 py-1 cursor-pointer"
+                  data-value="marketing"
+                >
+                  Marketing
+                </div>
+                <div
+                  class="hover:bg-gray-100 px-3 py-1 cursor-pointer"
+                  data-value="design"
+                >
+                  Design
+                </div>
+                <div
+                  class="hover:bg-gray-100 px-3 py-1 cursor-pointer"
+                  data-value="development"
+                >
+                  Development
+                </div>
+                <div
+                  class="hover:bg-gray-100 px-3 py-1 cursor-pointer"
+                  data-value="human-resource"
+                >
+                  Human Resource
+                </div>
+                <div
+                  class="hover:bg-gray-100 px-3 py-1 cursor-pointer"
+                  data-value="project-management"
+                >
+                  Project Management
+                </div>
+                <div
+                  class="hover:bg-gray-100 px-3 py-1 cursor-pointer"
+                  data-value="customer-service"
+                >
+                  Customer Service
+                </div>
+                <div
+                  class="hover:bg-gray-100 px-3 py-1 cursor-pointer"
+                  data-value="health-care"
+                >
+                  Health and Care
+                </div>
+                <div
+                  class="hover:bg-gray-100 px-3 py-1 cursor-pointer"
+                  data-value="automotive"
+                >
+                  Automotive Jobs
+                </div>
+                <div
+                  class="hover:bg-gray-100 px-3 py-1 cursor-pointer"
+                  data-value="others"
+                >
+                  Others
+                </div>
+              </div>
+            </div>
+
+            <label class="block mb-2 text-sm font-medium text-gray-700"
+              >Job Type</label
+            >
+            <div class="relative">
+              <input type="hidden" id="jobType" value="" />
+              <button
+                id="jobTypeBtn"
+                class="w-full border text-[16px] rounded-lg px-4 py-3 bg-white flex justify-between items-center"
+              >
+                <span id="jobTypeSelected">All Job Types</span>
+                <svg
+                  class="w-4 h-4 ml-2"
+                  fill="none"
+                  stroke="currentColor"
+                  stroke-width="2"
+                  viewBox="0 0 24 24"
+                >
+                  <path
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    d="M19 9l-7 7-7-7"
+                  ></path>
+                </svg>
+              </button>
+
+              <div
+                id="jobTypeDropdown"
+                class="absolute z-10 w-full bg-white rounded-lg shadow-lg max-h-40 overflow-y-auto hidden"
+              >
+                <div
+                  class="hover:bg-gray-100 px-3 py-1 cursor-pointer dropdown-item"
+                  data-value=""
+                >
+                  All Job Types
+                </div>
+                <div
+                  class="hover:bg-gray-100 px-3 py-1 cursor-pointer dropdown-item"
+                  data-value="full-time"
+                >
+                  Full-Time
+                </div>
+                <div
+                  class="hover:bg-gray-100 px-3 py-1 cursor-pointer dropdown-item"
+                  data-value="part-time"
+                >
+                  Part-Time
+                </div>
+                <div
+                  class="hover:bg-gray-100 px-3 py-1 cursor-pointer dropdown-item"
+                  data-value="internship"
+                >
+                  Internship
+                </div>
+              </div>
+            </div>
+
+            <label class="block mb-2 text-sm font-medium text-gray-700"
+              >Date Posted</label
+            >
+            <div class="space-y-2 mb-4">
+              <label class="flex items-center text-sm">
+                <input
+                  type="radio"
+                  name="datePosted"
+                  value="1h"
+                  class="mr-2 accent-blue-600 w-4 h-4"
+                  checked
+                />Last Hour
+              </label>
+              <label class="flex items-center text-sm">
+                <input
+                  type="radio"
+                  name="datePosted"
+                  value="24h"
+                  class="mr-2 accent-blue-600 w-4 h-4"
+                />Last 24 Hours
+              </label>
+              <label class="flex items-center text-sm">
+                <input
+                  type="radio"
+                  name="datePosted"
+                  value="7d"
+                  class="mr-2 accent-blue-600 w-4 h-4"
+                />Last 7 Days
+              </label>
+              <label class="flex items-center text-sm">
+                <input
+                  type="radio"
+                  name="datePosted"
+                  value="14d"
+                  class="mr-2 accent-blue-600 w-4 h-4"
+                />Last 14 Days
+              </label>
+              <label class="flex items-center text-sm">
+                <input
+                  type="radio"
+                  name="datePosted"
+                  value="30d"
+                  class="mr-2 accent-blue-600 w-4 h-4"
+                />Last 30 Days
+              </label>
+
+              <div
+                id="dateExtra"
+                class="hidden text-sm text-gray-600 space-y-2"
+              >
+                <label class="flex items-center">
+                  <input
+                    type="radio"
+                    name="datePosted"
+                    value="60d"
+                    class="mr-2 accent-blue-600 w-4 h-4"
+                  />Last 60 Days
+                </label>
+                <label class="flex items-center">
+                  <input
+                    type="radio"
+                    name="datePosted"
+                    value="all"
+                    class="mr-2 accent-blue-600 w-4 h-4"
+                  />All Time
+                </label>
+              </div>
+            </div>
+
+            <label class="block mb-2 text-sm font-medium text-gray-700"
+              >Career Level</label
+            >
+
+            <label class="block mb-2 text-sm font-medium text-gray-700"
+              >Salary Range (Annual)</label
+            >
+            <div class="text-sm text-gray-600 mb-4">
+              <span id="salaryRangeDisplay">$0 - $50,000</span>
+            </div>
+            <input
+              type="range"
+              min="0"
+              max="4"
+              value="0"
+              step="1"
+              class="w-full mb-5"
+              id="salaryRange"
+              aria-label="Salary range"
+            />
+
+            <div class="flex space-x-4">
+              <button
+                onclick="searchJobs()"
+                class="w-full bg-blue-600 text-white py-2 rounded-lg hover:bg-blue-700 transition-colors"
+                aria-label="Find jobs"
+              >
+                Find Jobs
+              </button>
+              <button
+                id="clearFiltersBtn"
+                class="w-full bg-gray-200 text-gray-800 py-2 rounded-lg hover:bg-gray-300 transition-colors"
+                aria-label="Clear filters"
+              >
+                Clear Filters
+              </button>
+            </div>
+          </div>
+
+          <!-- Results Panel -->
+          <div class="md:col-span-2">
+            <div class="space-y-1">
+              <div id="resultsRange" class="results-range text-[15px] ml-3">
+                <p>Showing 1 – 6 of 12 results</p>
+              </div>
+              <div id="loading" class="hidden">Loading jobs...</div>
+              <div id="noResults" class="hidden">No jobs found.</div>
+              <div class="slideshow-container">
+                <div class="slide active">
+                  <div class="lorem-section">
+                    <div class="job1-container" data-salary="65000">
+                      <a href="Single-Jobs-Pages/Job-Details.html?id=job6">
+                        <div class="part-context-ov">
+                          <div class="part-context"><p>Part Time</p></div>
+                        </div>
+                        <img src="Images/Logos/circle5.jpg" alt="" />
+                      </a>
+                      <div class="category-context"><p>Marketing</p></div>
+                      <a href="Single-Jobs-Pages/Job-Details.html?id=job6"
+                        ><h4>Group Marketing Manager</h4></a
+                      >
+                      <div class="Icon-Find-Jobs">
+                        <span class="fa-solid fa-location-dot"></span>
+                        <a href="Single-Jobs-Pages/Job-Details.html?id=job6"
+                          ><h5>Chicago</h5></a
+                        >
+                      </div>
+                    </div>
+                    <div class="job1-container" data-salary="48000">
+                      <a href="Single-Jobs-Pages/Job-Details.html?id=job1"
+                        ><img src="Images/Logos/circle4.jpg" alt=""
+                      /></a>
+                      <div class="category-context">
+                        <p>Customer-service</p>
+                      </div>
+                      <a href="Single-Jobs-Pages/Job-Details.html?id=job1">
+                        <div class="part-context-ov">
+                          <div class="part-context"><p>Part Time</p></div>
+                        </div>
+                        <h4>Assistant / Store Keeper</h4>
+                      </a>
+                      <div class="Icon-Find-Jobs">
+                        <span class="fa-solid fa-location-dot"></span>
+                        <a href="Single-Jobs-Pages/Job-Details.html?id=job1"
+                          ><h5>Florida</h5></a
+                        >
+                      </div>
+                    </div>
+                  </div>
+                  <div class="lorem-section">
+                    <div class="job1-container" data-salary="85000">
+                      <a href="Single-Jobs-Pages/Job-Details.html?id=job5"
+                        ><img src="Images/Logos/circle3.jpg" alt=""
+                      /></a>
+                      <div class="category-context">
+                        <p>Accounting-finance</p>
+                      </div>
+                      <a href="Single-Jobs-Pages/Job-Details.html?id=job5">
+                        <div class="part-context-ov">
+                          <div class="part-context"><p>Full Time</p></div>
+                        </div>
+                        <h4>General Ledger Accountant</h4>
+                      </a>
+                      <div class="Icon-Find-Jobs">
+                        <span class="fa-solid fa-location-dot"></span>
+                        <a href="Single-Jobs-Pages/Job-Details.html?id=job5"
+                          ><h5>London</h5></a
+                        >
+                      </div>
+                    </div>
+                    <div class="job1-container" data-salary="72000">
+                      <a href="Single-Jobs-Pages/Job-Details.html?id=job7"
+                        ><img src="Images/Logos/circle2.jpg" alt=""
+                      /></a>
+                      <div class="category-context"><p>Health-care</p></div>
+                      <a href="Single-Jobs-Pages/Job-Details.html?id=job7">
+                        <div class="part-context-ov">
+                          <div class="part-context"><p>Full Time</p></div>
+                        </div>
+                        <div class="urgent-context-ov">
+                          <div class="urgent-context"><p>Urgent</p></div>
+                        </div>
+                        <h4>Healthcare Administrator</h4>
+                      </a>
+                      <div class="Icon-Find-Jobs">
+                        <span class="fa-solid fa-location-dot"></span>
+                        <a href="Single-Jobs-Pages/Job-Details.html?id=job7"
+                          ><h5>New York</h5></a
+                        >
+                      </div>
+                    </div>
+                  </div>
+                  <div class="lorem-section">
+                    <div class="job1-container" data-salary="55000">
+                      <a href="Single-Jobs-Pages/Job-Details.html?id=job10"
+                        ><img src="Images/Logos/circle1.jpg" alt=""
+                      /></a>
+                      <div class="category-context"><p>Design</p></div>
+                      <a href="Single-Jobs-Pages/Job-Details.html?id=job10">
+                        <div class="part-context-ov">
+                          <div class="part-context"><p>Full Time</p></div>
+                        </div>
+                        <div class="urgent-context-ov">
+                          <div class="urgent-context"><p>Urgent</p></div>
+                        </div>
+                        <h4>Junior Graphic Designer (Web)</h4>
+                      </a>
+                      <div class="Icon-Find-Jobs">
+                        <span class="fa-solid fa-location-dot"></span>
+                        <a href="Single-Jobs-Pages/Job-Details.html?id=job10"
+                          ><h5>Luxembourg</h5></a
+                        >
+                      </div>
+                    </div>
+                    <div class="job1-container" data-salary="68000">
+                      <a href="Single-Jobs-Pages/Job-Details.html?id=job8"
+                        ><img src="Images/Logos/circle6.jpg" alt=""
+                      /></a>
+                      <div class="category-context"><p>Human-resource</p></div>
+                      <a href="Single-Jobs-Pages/Job-Details.html?id=job8">
+                        <div class="part-context-ov">
+                          <div class="part-context"><p>Full Time</p></div>
+                        </div>
+                        <h4>HR Coordinator</h4>
+                      </a>
+                      <div class="Icon-Find-Jobs">
+                        <span class="fa-solid fa-location-dot"></span>
+                        <a href="Single-Jobs-Pages/Job-Details.html?id=job8"
+                          ><h5>Chicago</h5></a
+                        >
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="slide hidden">
+                  <div class="lorem-section">
+                    <div class="job1-container" data-salary="52000">
+                      <a href="Single-Jobs-Pages/Job-Details.html?id=job2"
+                        ><img src="Images/Logos/circle7.jpg" alt=""
+                      /></a>
+                      <div class="category-context">
+                        <p>Customer-service</p>
+                      </div>
+                      <a href="Single-Jobs-Pages/Job-Details.html?id=job2">
+                        <div class="part-context-ov">
+                          <div class="part-context"><p>Part Time</p></div>
+                        </div>
+                        <h4>Customer Support Specialist</h4>
+                      </a>
+                      <div class="Icon-Find-Jobs">
+                        <span class="fa-solid fa-location-dot"></span>
+                        <a href="Single-Jobs-Pages/Job-Details.html?id=job2"
+                          ><h5>Singapore</h5></a
+                        >
+                      </div>
+                    </div>
+                    <div class="job1-container" data-salary="95000">
+                      <a href="Single-Jobs-Pages/Job-Details.html?id=job3"
+                        ><img src="Images/Logos/circle8.png" alt=""
+                      /></a>
+                      <div class="category-context">
+                        <p>Accounting-finance</p>
+                      </div>
+                      <a href="Single-Jobs-Pages/Job-Details.html?id=job3">
+                        <div class="part-context-ov">
+                          <div class="part-context"><p>Internship</p></div>
+                        </div>
+                        <h4>Financial Analyst</h4>
+                      </a>
+                      <div class="Icon-Find-Jobs">
+                        <span class="fa-solid fa-location-dot"></span>
+                        <a href="Single-Jobs-Pages/Job-Details.html?id=job3"
+                          ><h5>Australia</h5></a
+                        >
+                      </div>
+                    </div>
+                  </div>
+                  <div class="lorem-section">
+                    <div class="job1-container" data-salary="110000">
+                      <a href="Single-Jobs-Pages/Job-Details.html?id=job11"
+                        ><img src="Images/Logos/circle9.jpg" alt=""
+                      /></a>
+                      <div class="category-context"><p>Design</p></div>
+                      <div class="part-context-ov">
+                        <div class="part-context"><p>Full Time</p></div>
+                      </div>
+                      <div class="urgent-context-ov">
+                        <div class="urgent-context"><p>Urgent</p></div>
+                      </div>
+                      <a href="Single-Jobs-Pages/Job-Details.html?id=job11"
+                        ><h4>UI/UX Designer</h4></a
+                      >
+                      <div class="Icon-Find-Jobs">
+                        <span class="fa-solid fa-location-dot"></span>
+                        <a href="Single-Jobs-Pages/Job-Details.html?id=job11"
+                          ><h5>Germany</h5></a
+                        >
+                      </div>
+                    </div>
+                    <div class="job1-container" data-salary="45000">
+                      <a href="Single-Jobs-Pages/Job-Details.html?id=job4"
+                        ><img src="Images/Logos/circle10.png" alt=""
+                      /></a>
+                      <div class="category-context"><p>Development</p></div>
+                      <a href="Single-Jobs-Pages/Job-Details.html?id=job4">
+                        <div class="part-context-ov">
+                          <div class="part-context"><p>Internship</p></div>
+                        </div>
+                        <h4>Front-End Developer</h4>
+                      </a>
+                      <div class="Icon-Find-Jobs">
+                        <span class="fa-solid fa-location-dot"></span>
+                        <a href="Single-Jobs-Pages/Job-Details.html?id=job4"
+                          ><h5>Brazil</h5></a
+                        >
+                      </div>
+                    </div>
+                  </div>
+                  <div class="lorem-section">
+                    <div class="job1-container" data-salary="125000">
+                      <a href="Single-Jobs-Pages/Job-Details.html?id=job9">
+                        <div class="part-context-ov">
+                          <div class="part-context"><p>Full Time</p></div>
+                        </div>
+                        <img src="Images/Logos/circle11.png" alt="" />
+                      </a>
+                      <div class="category-context">
+                        <p>Project-management</p>
+                      </div>
+                      <a href="Single-Jobs-Pages/Job-Details.html?id=job9"
+                        ><h4>IT Project Lead</h4></a
+                      >
+                      <div class="Icon-Find-Jobs">
+                        <span class="fa-solid fa-location-dot"></span>
+                        <a href="Single-Jobs-PagesJob-Details.html?id=job9"
+                          ><h5>Canada</h5></a
+                        >
+                      </div>
+                    </div>
+                    <div class="job1-container" data-salary="60000">
+                      <a href="Single-Jobs-Pages/Job-Details.html?id=job12"
+                        ><img src="Images/Logos/circle12.png" alt=""
+                      /></a>
+                      <div class="category-context"><p>Automotive</p></div>
+                      <a href="Single-Jobs-Pages/Job-Details.html?id=job12">
+                        <div class="part-context-ov">
+                          <div class="part-context"><p>Full Time</p></div>
+                        </div>
+                        <h4>Vehicle Inspector</h4>
+                      </a>
+                      <div class="Icon-Find-Jobs">
+                        <span class="fa-solid fa-location-dot"></span>
+                        <a href="Single-Jobs-Pages/Job-Details.html?id=job12"
+                          ><h5>Japan</h5></a
+                        >
+                      </div>
+                    </div>
+                  </div>
+                </div>
+                <div class="pagination">
+                  <button class="active">1</button>
+                  <button>2</button>
+                </div>
+              </div>
+
+              <div id="results" class="space-y-4">
+                <div id="loading" class="hidden loading-spinner"></div>
+                <p id="noResults" class="hidden text-gray-600 text-center">
+                  No jobs found. Try adjusting your filters.
+                </p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="class-name"></div>
+
+    <div class="all-footer">
+      <div class="jobsnap-info">
+        <div class="logo-footer">
+          <a href="Index.html">
+            <img src="Images/Logos/cropped-transimage.png" alt="" />
+          </a>
+        </div>
+        <div class="jobsnap-info-p-h4">
+          <p>Call us</p>
+          <h4>123 456 7890</h4>
+        </div>
+        <div class="jobsnap-info-p">
+          <p>142 Victoria Street, South Yarra VIC</p>
+          <p>3051, Australia.</p>
+          <p>support@jobsnap.com</p>
+        </div>
+      </div>
+
+      <div class="about-us">
+        <h3>About Us</h3>
+        <a href="Contact-Us.html"><span>Contact Us</span></a>
+        <br />
+        <a href="About-Us.html"><span>About Us</span></a>
+        <br />
+        <a href="Terms.html"><span>Terms</span></a>
+      </div>
+
+      
+     <div class="mobile-apps">
+        <div class="mobile-context">
+          <h3>Mobile Apps</h3>
+          <p>Click and Get started in seconds</p>
+        </div>
+        <div class="downlaod-apps">
+          <a href="https://www.apple.com/store" target="_blank">
+          <div class="apple-store">
+            <i class="fa-brands fa-apple"></i>
+            <p>Download on the <br />Apple Store</p>
+          </div>
+          </a>
+          <a href="https://play.google.com/store/games?hl=en" target="_blank">
+          <div class="google-play">
+            <i class="fa-brands fa-google-play"></i>
+            <p>Get it on <br />Google Play</p>
+          </div>
+        </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="class-name"></div>
+    <div class="the-last">
+      <p>© 2020 JobSnap. All Right Reserved.</p>
+
+      <ul class="social-icons">
+        <li>
+          <a href="https://www.facebook.com" class="facebook" target="_blank"
+            ><i class="fab fa-facebook-f"></i
+          ></a>
+        </li>
+        <li>
+          <a href="https://www.x.com" class="twitter" target="_blank"
+            ><i class="fab fa-x-twitter"></i
+          ></a>
+        </li>
+        <li>
+          <a href="https://www.instagram.com" class="instagram" target="_blank"
+            ><i class="fab fa-instagram"></i
+          ></a>
+        </li>
+        <li>
+          <a href="https://www.linkedin.com" class="linkedin" target="_blank"
+            ><i class="fab fa-linkedin-in"></i
+          ></a>
+        </li>
+      </ul>
+    </div>
+    <script>
+        document.addEventListener("DOMContentLoaded", function () {
+            
+            const slideshowContainer = document.querySelector(".slideshow-container");
+            const allUsers = JSON.parse(localStorage.getItem("users")) || [];
+            const postedJobs = JSON.parse(localStorage.getItem("postedJobs")) || [];
+
+            function createJobCardHTML(job) {
+                const numericSalary = parseInt(String(job.salary).replace(/[^0-9]/g, ''), 10) || 0;
+                const employer = allUsers.find(user => user.email === job.postedBy);
+                const companyLogo = (employer && employer.avatar) 
+                    ? employer.avatar 
+                    : `https://placehold.co/60x60/EFEFEF/A9A9A9?text=${job.company.charAt(0)}`;
+                const categoryForDisplay = job.category.charAt(0).toUpperCase() + job.category.slice(1).toLowerCase();
+
+                return `
+                    <div class="job1-container" data-salary="${numericSalary}">
+                        <a href="Job-Details.html?id=${job.id}">
+                            <div class="part-context-ov">
+                                <div class="part-context"><p>${job.type}</p></div>
+                            </div>
+                            <img src="${companyLogo}" alt="${job.company} logo" />
+                        </a>
+                        <div class="category-context"><p>${categoryForDisplay}</p></div>
+                        <a href="Job-Details.html?id=${job.id}"><h4>${job.title}</h4></a>
+                        <div class="Icon-Find-Jobs">
+                            <span class="fa-solid fa-location-dot"></span>
+                            <a href="Job-Details.html?id=${job.id}"><h5>${job.location}</h5></a>
+                        </div>
+                    </div>
+                `;
+            }
+
+            if (postedJobs.length > 0 && slideshowContainer) {
+                let currentSlide = slideshowContainer.querySelector(".slide.active");
+                if (!currentSlide) {
+                    currentSlide = slideshowContainer.querySelector(".slide"); // Fallback to first slide
+                }
+                
+                let lastLoremSection = currentSlide.querySelector(".lorem-section:last-of-type");
+
+                if (!lastLoremSection || lastLoremSection.children.length >= 2) {
+                    const newSection = document.createElement('div');
+                    newSection.className = 'lorem-section';
+                    currentSlide.appendChild(newSection);
+                    lastLoremSection = newSection;
+                }
+
+                postedJobs.forEach(job => {
+                    if (lastLoremSection.children.length >= 2) {
+                        const newSection = document.createElement('div');
+                        newSection.className = 'lorem-section';
+                        currentSlide.appendChild(newSection);
+                        lastLoremSection = newSection;
+                    }
+                    lastLoremSection.insertAdjacentHTML('beforeend', createJobCardHTML(job));
+                });
+            }
+             
+            const backToTopBtn = document.createElement("button");
+            backToTopBtn.id = "backToTop";
+            backToTopBtn.innerHTML = '<i class="fas fa-arrow-up"></i>';
+            backToTopBtn.title = "Back to Top";
+            document.body.appendChild(backToTopBtn);
+
+            function toggleBackToTop() {
+            if (window.pageYOffset > 100) {
+                backToTopBtn.classList.add("show");
+            } else {
+                backToTopBtn.classList.remove("show");
+            }
+            }
+
+            backToTopBtn.addEventListener("click", function (e) {
+            e.preventDefault();
+            window.scrollTo({
+                top: 0,
+                behavior: "smooth",
+            });
+            });
+
+            window.addEventListener("scroll", toggleBackToTop);
+            toggleBackToTop();
+            
+            const salarySlider = document.getElementById("salaryRange");
+            const salaryDisplay = document.getElementById("salaryRangeDisplay");
+            const keywordInput = document.getElementById("keyword");
+            const locationInput = document.getElementById("location");
+            const pagination = document.querySelector(".pagination");
+            const noResults = document.getElementById("noResults");
+            const resultsRange = document.getElementById("resultsRange");
+            const clearFiltersBtn = document.getElementById("clearFiltersBtn");
+
+            const originalSlideshowHTML = slideshowContainer.innerHTML;
+            const originalJobCards = Array.from(
+            document.querySelectorAll(".job1-container")
+            );
+
+            const totalJobs = originalJobCards.length;
+            const defaultPerPage = 6;
+            const totalPages = Math.ceil(totalJobs / defaultPerPage);
+            
+            if(totalJobs > 0) {
+                resultsRange.innerHTML = `<p>Showing 1 – ${Math.min(defaultPerPage, totalJobs)} of ${totalJobs} results</p>`;
+            } else {
+                resultsRange.innerHTML = `<p>No jobs to show.</p>`;
+            }
+
+            if(pagination) {
+                if (totalPages > 1) {
+                    pagination.innerHTML = ''; 
+                    for (let i = 0; i < totalPages; i++) {
+                        const button = document.createElement('button');
+                        button.textContent = i + 1;
+                        if (i === 0) button.classList.add('active');
+                        button.onclick = () => showSlide(i);
+                        pagination.appendChild(button);
+                    }
+                } else {
+                    pagination.style.display = 'none';
+                }
+            }
+
+            function showSlide(slideIndex) {
+            const slides = document.querySelectorAll(
+                ".slideshow-container .slide"
+            );
+            const buttons = document.querySelectorAll(".pagination button");
+            slides.forEach((slide, index) => {
+                slide.classList.toggle("active", index === slideIndex);
+                slide.classList.toggle("hidden", index !== slideIndex);
+            });
+            buttons.forEach((button, index) => {
+                button.classList.toggle("active", index === slideIndex);
+            });
+            }
+
+            function resetToDefaultView() {
+            slideshowContainer.innerHTML = originalSlideshowHTML;
+            resultsRange.innerHTML = `<p>Showing 1 – ${Math.min(defaultPerPage, totalJobs)} of ${totalJobs} results</p>`;
+            const newPaginationButtons =
+                document.querySelectorAll(".pagination button");
+            newPaginationButtons.forEach((button, index) => {
+                button.onclick = () => showSlide(index);
+            });
+            }
+
+            function filterAndDisplayJobs(event) {
+            const trigger = event?.target;
+            const isDateRadioTrigger = trigger?.name === "datePosted";
+            const keywordQuery = keywordInput.value.toLowerCase().trim();
+            const locationQuery = locationInput.value.toLowerCase().trim();
+            const categoryQuery = document.getElementById("category").value;
+            const jobTypeQuery = document.getElementById("jobType").value;
+            const salaryStep = parseInt(salarySlider.value);
+            const isContentFiltering =
+                keywordQuery ||
+                locationQuery ||
+                categoryQuery ||
+                jobTypeQuery ||
+                salaryStep > 0;
+
+            const isSortDefault = dropdowns.sort.selected === "default";
+            const isPerPageDefault = dropdowns.perPage.selected === "6";
+
+            if (
+                !isContentFiltering &&
+                !isDateRadioTrigger &&
+                isSortDefault &&
+                isPerPageDefault
+            ) {
+                resetToDefaultView();
+                return;
+            }
+
+            let filteredJobs = originalJobCards.map((card) =>
+                card.cloneNode(true)
+            );
+
+            if (keywordQuery) {
+                filteredJobs = filteredJobs.filter((job) =>
+                job
+                    .querySelector("h4")
+                    ?.textContent.toLowerCase()
+                    .includes(keywordQuery)
+                );
+            }
+            if (locationQuery) {
+                filteredJobs = filteredJobs.filter((job) =>
+                job
+                    .querySelector("h5")
+                    ?.textContent.toLowerCase()
+                    .includes(locationQuery)
+                );
+            }
+            if (categoryQuery) {
+                filteredJobs = filteredJobs.filter(
+                (job) =>
+                    job
+                    .querySelector(".category-context p")
+                    ?.textContent.toLowerCase().replace(' / ', '-') === categoryQuery
+                );
+            }
+            if (jobTypeQuery) {
+                filteredJobs = filteredJobs.filter(
+                (job) =>
+                    job
+                    .querySelector(".part-context p")
+                    ?.textContent.toLowerCase()
+                    .replace(" ", "-") === jobTypeQuery
+                );
+            }
+            if (salaryStep > 0) {
+                const selectedRange = salarySteps[salaryStep];
+                filteredJobs = filteredJobs.filter((job) => {
+                const jobSalary = parseInt(job.dataset.salary);
+                return (
+                    jobSalary >= selectedRange.min && jobSalary <= selectedRange.max
+                );
+                });
+            }
+
+            const sortOrder = dropdowns.sort.selected;
+            if (sortOrder === "newest" || sortOrder === "oldest") {
+                for (let i = filteredJobs.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [filteredJobs[i], filteredJobs[j]] = [
+                    filteredJobs[j],
+                    filteredJobs[i],
+                ];
+                }
+            }
+
+            if (isDateRadioTrigger) {
+                const dateQuery = document.querySelector(
+                'input[name="datePosted"]:checked'
+                ).value;
+                const randomCountMap = {
+                "1h": 3,
+                "24h": 5,
+                "7d": 8,
+                "14d": 10,
+                "30d": 12,
+                all: filteredJobs.length,
+                };
+                const maxToShow = randomCountMap[dateQuery] || filteredJobs.length;
+                for (let i = filteredJobs.length - 1; i > 0; i--) {
+                const j = Math.floor(Math.random() * (i + 1));
+                [filteredJobs[i], filteredJobs[j]] = [
+                    filteredJobs[j],
+                    filteredJobs[i],
+                ];
+                }
+                if (filteredJobs.length > maxToShow) {
+                filteredJobs = filteredJobs.slice(0, maxToShow);
+                }
+            }
+
+            const perPageValue = dropdowns.perPage.selected;
+            if (perPageValue === "6" && filteredJobs.length > 6) {
+                filteredJobs = filteredJobs.slice(0, 6);
+            }
+            
+            slideshowContainer.innerHTML = "";
+            noResults.style.display =
+                filteredJobs.length === 0 ? "block" : "none";
+            if (filteredJobs.length > 0) {
+                for (let i = 0; i < filteredJobs.length; i += 2) {
+                const loremSection = document.createElement("div");
+                loremSection.className = "lorem-section";
+                loremSection.appendChild(filteredJobs[i]);
+                if (filteredJobs[i + 1])
+                    loremSection.appendChild(filteredJobs[i + 1]);
+                slideshowContainer.appendChild(loremSection);
+                }
+            }
+            pagination.style.display = "none";
+            resultsRange.innerHTML = `<p>Showing ${filteredJobs.length} results</p>`;
+            }
+
+            const initialPaginationButtons =
+            document.querySelectorAll(".pagination button");
+            initialPaginationButtons.forEach((button, index) => {
+            button.onclick = () => showSlide(index);
+            });
+
+            const salarySteps = [
+            { min: 0, max: 50000, label: "$0 - $50,000" },
+            { min: 50001, max: 75000, label: "$50k - $75,000" },
+            { min: 75001, max: 100000, label: "$75k - $100,000" },
+            { min: 100001, max: 150000, label: "$100k - $150,000" },
+            { min: 150001, max: 9999999, label: "$150,000+" },
+            ];
+            salarySlider.addEventListener("input", (e) => {
+            salaryDisplay.textContent =
+                salarySteps[parseInt(salarySlider.value)].label;
+            filterAndDisplayJobs(e);
+            });
+            keywordInput.addEventListener("input", (e) => filterAndDisplayJobs(e));
+            locationInput.addEventListener("input", (e) => filterAndDisplayJobs(e));
+            document
+            .querySelectorAll('input[name="datePosted"]')
+            .forEach((radio) => {
+                radio.addEventListener("change", (e) => filterAndDisplayJobs(e));
+            });
+            if (clearFiltersBtn) {
+            clearFiltersBtn.addEventListener("click", () =>
+                window.location.reload()
+            );
+            }
+
+            const dropdowns = {
+            category: {
+                btn: document.getElementById("categoryDropdownBtn"),
+                content: document.getElementById("categoryDropdown"),
+                input: document.getElementById("category"),
+                selected: "",
+            },
+            jobType: {
+                btn: document.getElementById("jobTypeBtn"),
+                content: document.getElementById("jobTypeDropdown"),
+                input: document.getElementById("jobType"),
+                selected: "",
+            },
+            sort: {
+                btn: document.getElementById("sortBtn"),
+                content: document.getElementById("sortDropdown"),
+                selected: "default",
+            },
+            perPage: {
+                btn: document.getElementById("perPageBtn"),
+                content: document.getElementById("perPageDropdown"),
+                selected: "6",
+            },
+            };
+
+            const closeAllDropdowns = () => {
+            for (const key in dropdowns) {
+                if (dropdowns[key].content) {
+                dropdowns[key].content.classList.remove("show");
+                dropdowns[key].content.classList.add("hidden");
+                }
+            }
+            };
+
+            for (const key in dropdowns) {
+            const dropdown = dropdowns[key];
+            if (!dropdown.btn || !dropdown.content) continue;
+
+            dropdown.btn.addEventListener("click", (e) => {
+                e.stopPropagation();
+                const isVisible = dropdown.content.classList.contains("show");
+                closeAllDropdowns();
+                if (!isVisible) {
+                dropdown.content.classList.add("show");
+                dropdown.content.classList.remove("hidden");
+                }
+            });
+
+            dropdown.content.querySelectorAll("div").forEach((item) => {
+                item.addEventListener("click", (e) => {
+                dropdown.btn.querySelector("span").textContent =
+                    item.textContent.trim();
+                dropdown.selected = item.getAttribute("data-value");
+
+                if (dropdown.input) {
+                    dropdown.input.value = dropdown.selected;
+                }
+
+                filterAndDisplayJobs(e);
+                closeAllDropdowns();
+                });
+            });
+            }
+
+            document.addEventListener("click", closeAllDropdowns);
+
+            const urlParams = new URLSearchParams(window.location.search);
+            const keywordParam = urlParams.get("query"),
+            locationParam = urlParams.get("location"),
+            categoryParam = urlParams.get("category");
+            let hasUrlParams = false;
+            if (keywordParam) {
+            keywordInput.value = keywordParam;
+            hasUrlParams = true;
+            }
+            if (locationParam) {
+            locationInput.value = locationParam;
+            hasUrlParams = true;
+            }
+            if (categoryParam) {
+            const categoryItem = document.querySelector(
+                `#categoryDropdown div[data-value="${categoryParam}"]`
+            );
+            if (categoryItem) {
+                dropdowns.category.input.value = categoryParam;
+                dropdowns.category.btn.querySelector("span").textContent =
+                categoryItem.textContent.trim();
+                hasUrlParams = true;
+            }
+            }
+            if (hasUrlParams) {
+            filterAndDisplayJobs();
+            history.replaceState(null, "", window.location.pathname);
+            }
+               const paginationContainer = document.querySelector(".pagination");
+        if (paginationContainer) {
+            const allPaginationButtons = paginationContainer.querySelectorAll('button');
+            allPaginationButtons.forEach((button, index) => {
+                if (index >= 2) {
+                    button.style.display = 'none';
+                }
+            });
+        }
+  
+            
+        });
+        
+    </script>
+    <script src="script.js"></script>
+  </body>
+</html>
+

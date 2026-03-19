@@ -1,0 +1,335 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JobSnap - Find Jobs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Jost:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,350,0,0&icon_names=altitude,business_center,date_range,location_on,payments,person,schedule"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="../style.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body data-job-id="job12">
+    <div class="bottom-bar">
+      <div class="bottom-bar__content-second">
+        <a href="../Index.html" class="logo-index">
+          <img
+            class="logo__img-second"
+            src="../Images/Logos/cropped-transimage.png"
+            alt="logo-index"
+          />
+        </a>
+        <nav class="nav-second">
+          <ul class="nav__list-second">
+            <li class="nav__item">
+              <a class="nav__link" href="../Index.html">Home</a>
+            </li>
+            <li class="nav__item">
+              <a class="nav__link" href="../Find-Jobs.html">Find Jobs</a>
+            </li>
+            <li class="nav__item">
+              <a class="nav__link" href="../About-Us.html">About</a>
+            </li>
+            <li class="nav__item">
+              <a class="nav__link" href="../Contact-Us.html">Contact</a>
+            </li>
+            <li class="nav__item">
+              <div class="login-register-second">
+                <a href="../Login-Register.html">Login/Register</a>
+              </div>
+            </li>
+            <li class="nav__item">
+              <a class="btn" href="#"></a>
+            </li>
+          </ul>
+        </nav>
+        <div class="hamburger-second">
+          <div class="bar-second"></div>
+          <div class="bar-second"></div>
+          <div class="bar-second"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="all-job-application">
+      <div class="all-content">
+        <img src="../Images/Logos/circle12.png" />
+        <div class="context">
+          <h3>Vehicle Inspector</h3>
+          <div class="context-more">
+            <span class="material-symbols-outlined"> business_center </span>
+            <p>Automotive</p>
+            <span class="material-symbols-outlined"> location_on </span>
+            <p>Japan</p>
+            <span class="material-symbols-outlined"> schedule </span>
+            <p>June 1, 2024</p>
+            <span class="material-symbols-outlined"> payments </span>
+            <p>$60,000</p>
+          </div>
+          <div class="part-all">
+            <div class="part-time">
+              <p>Full Time</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="app-end">
+        <p>Application Ends: <strong> September 18, 2026</strong></p>
+        <!--PRPEI NA FTIA3E ENA APLY YOUR CV KOUTAKI POU 8A ANEVASEI O ALLOS TO CV TOU KAI 9A EXEI APO KATW KAI PRIGRAFEI  ACCPETS TERMS KAI APLY JOB....KAI MALLON OPOTE O ALLOS PATAEI APPLY STO KOUTI TO MIKRO OXI STO KOUTAKI TO MEGALO UA PREPEI AN GRAFEI APPLIED...-->
+        <a href="#">
+          <div class="apply-container">
+            <h4>Apply Now</h4>
+          </div>
+        </a>
+      </div>
+    </div>
+    <div class="job-apply-overlay" id="jobApplyOverlay">
+        <div class="job-apply-modal">
+          <span class="close-btn" id="closeModal">×</span>
+          <h2>Apply for this job</h2>
+
+          <label for="fileInput" class="upload-box">
+            <span id="uploadBoxPrompt">Upload CV (doc, docx, pdf) <span style="color: red">*</span></span>
+            <div class="file-name" id="fileName"></div>
+          </label>
+          <input type="file" id="fileInput" accept=".doc,.docx,.pdf" />
+          <textarea
+            class="message-box"
+            placeholder="Message *"
+            required
+          ></textarea>
+
+          <div class="terms">
+            <input type="checkbox" id="terms" />
+            <label for="terms">
+              You accept our <a href="../Terms.html">Terms and Conditions</a>
+              and <a href="../Terms.html">Privacy Policy</a>
+              <span style="color: red">*</span>
+            </label>
+          </div>
+
+          <button class="apply-btn" disabled>Apply Job</button>
+        </div>
+
+        <div
+          id="successMessage"
+          class="success-message2"
+          style="display: none; font-size: 0.95rem"
+        >
+          You successfully applied for the job!
+        </div>
+      </div>
+    </div>
+
+    <div class="all-job-content-info">
+      <div class="description-info">
+        <h4>Job Description</h4>
+        <br />
+        <p>
+          As a Vehicle Inspector, you will work within an Automotive Quality
+          Control Team<br />
+          fused with mechanical, diagnostic, safety and compliance expertise.
+          You will help the team ensure that all vehicles meet performance and
+          safety standards<br />
+          for our clients. We work with a number of leading dealerships and
+          fleet services on maintaining high inspection accuracy, compliance
+          documentation, and customer confidence. <br />This role is ideal if
+          you are looking to elevate your career into the Automotive Quality or
+          Fleet Management arenas.
+        </p>
+        <br />
+
+        <h4>Key Responsibilities</h4>
+        <br />
+        <li>
+          Be involved in every step of the inspection lifecycle from initial
+          assessment to final reporting and quality checks.
+        </li>
+        <li>
+          Work with technicians, compliance staff and service managers to ensure
+          vehicle safety and regulatory compliance.
+        </li>
+        <li>
+          Maintain quality and consistency of inspection reports to ensure they
+          accurately reflect vehicle conditions.
+        </li>
+        <li>
+          Accurately forecast inspection timelines during daily planning
+          sessions.
+        </li>
+        <li>
+          Contribute to team meetings involving cross-functional teamsDevelop,
+          iterate and maintain inspection documentation including checklists,
+          condition reports, service records, safety logs and compliance forms.
+        </li>
+        <li>
+          Ensure inspection processes are data led by identifying trends and
+          collaborating with analysts to report recurring issues or vehicle
+          performance concerns.
+        </li>
+        <li>
+          Design and follow structured inspection workflows and understand that
+          adopting tested procedures is better than ad hoc evaluation methods.
+        </li>
+        <li>
+          Present your findings to the wider team at monthly quality assurance
+          review sessions.
+        </li>
+        <br />
+        <h4>Skill & Experience</h4>
+        <br />
+        <li>
+          You have at least 2 years’ experience working as a Vehicle Inspector.
+        </li>
+        <li>
+          You have experience using vehicle diagnostic tools and inspection
+          software
+        </li>
+        <li>
+          You have some previous experience working in a fast-paced environment
+          – Think high-volume service centers.
+        </li>
+        <li>
+          You are familiar using mobile inspection apps and digital reporting
+          systems
+        </li>
+      </div>
+      <div class="overview">
+        <h4>Job Overview</h4>
+        <div class="date-posted">
+          <span class="material-symbols-outlined"> date_range </span>
+          <h6>Date Posted</h6>
+          <p>June 1, 2024</p>
+        </div>
+        <div class="location">
+          <span class="material-symbols-outlined"> location_on </span>
+          <h6>Location</h6>
+          <p>Japan</p>
+        </div>
+        <div class="salary">
+          <span class="material-symbols-outlined"> payments </span>
+          <h6>Salary</h6>
+          <p>$60000 / Anually</p>
+        </div>
+
+        <div class="experience-level">
+          <span class="material-symbols-outlined"> person </span>
+          <h6>Experience Level</h6>
+          <p>2 Year</p>
+        </div>
+        <div class="career-level">
+          <span class="material-symbols-outlined"> altitude </span>
+          <h6>Career Level</h6>
+          <p>Others</p>
+        </div>
+        <div class="all-jobl-maps">
+          <div class="jobl">
+            <h4>Job Location</h4>
+            <div class="maps">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3282680.573434829!2d116.13224543660391!3d36.53620024853089!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x358fcd4735ab4f7f%3A0xd93a2e2370e1b364!2sShandong%2C%20China!5e0!3m2!1sen!2sgr!4v1754332535940!5m2!1sen!2sgr"
+                referrerpolicy="no-referrer-when-downgrade"
+                style="border-radius: 8px"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="class-name"></div>
+
+    <div class="all-footer">
+      <div class="jobsnap-info">
+        <div class="logo-footer">
+          <a href="../Index.html">
+            <img src="../Images/Logos/cropped-transimage.png"
+          /></a>
+        </div>
+        <div class="jobsnap-info-p-h4">
+          <p>Call us</p>
+          <h4>123 456 7890</h4>
+        </div>
+        <div class="jobsnap-info-p">
+          <p>328 Queensberry Street, North Melbourne VIC</p>
+          <p>3051, Australia.</p>
+          <p>support@jobsnap.com</p>
+        </div>
+      </div>
+
+      <div class="about-us">
+        <h3>About Us</h3>
+        <a href="../Contact-Us.html"><span>Contact Us</span></a>
+        <br />
+        <a href="../About-Us.html"><span>About Us</span></a>
+        <br />
+        <a href="../Terms.html"><span>Terms</span></a>
+      </div>
+
+      <div class="mobile-apps">
+        <div class="mobile-context">
+          <h3>Mobile Apps</h3>
+          <p>Click and Get started in seconds</p>
+        </div>
+        <div class="downlaod-apps">
+          <a href="https://www.apple.com/store" target="_blank">
+          <div class="apple-store">
+            <i class="fa-brands fa-apple"></i>
+            <p>Download on the <br />Apple Store</p>
+          </div>
+          </a>
+          <a href="https://play.google.com/store/games?hl=en" target="_blank">
+          <div class="google-play">
+            <i class="fa-brands fa-google-play"></i>
+            <p>Get it on <br />Google Play</p>
+          </div>
+        </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="class-name"></div>
+    <div class="the-last">
+      <p>© 2020 JobSnap. All Right Reserved.</p>
+
+      <ul class="social-icons">
+        <li>
+          <a href="https://www.facebook.com" class="facebook" target="_blank"
+            ><i class="fab fa-facebook-f"></i
+          ></a>
+        </li>
+        <li>
+          <a href="https://www.x.com" class="twitter" target="_blank"
+            ><i class="fab fa-x-twitter"></i
+          ></a>
+        </li>
+        <li>
+          <a href="https://www.instagram.com" class="instagram" target="_blank"
+            ><i class="fab fa-instagram"></i
+          ></a>
+        </li>
+        <li>
+          <a href="https://www.linkedin.com" class="linkedin" target="_blank"
+            ><i class="fab fa-linkedin-in"></i
+          ></a>
+        </li>
+      </ul>
+    </div>
+     
+      <script defer src="../script.js"></script>
+
+  </body>
+</html>

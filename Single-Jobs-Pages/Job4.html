@@ -1,0 +1,325 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JobSnap - Find Jobs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Jost:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,350,0,0&icon_names=altitude,business_center,date_range,location_on,payments,person,schedule"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="../style.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body data-job-id="job4">
+    <div class="bottom-bar">
+      <div class="bottom-bar__content-second">
+        <a href="../Index.html" class="logo-index">
+          <img
+            class="logo__img-second"
+            src="../Images/Logos/cropped-transimage.png"
+            alt="logo-index"
+          />
+        </a>
+        <nav class="nav-second">
+          <ul class="nav__list-second">
+            <li class="nav__item">
+              <a class="nav__link" href="../Index.html">Home</a>
+            </li>
+            <li class="nav__item">
+              <a class="nav__link" href="../Find-Jobs.html">Find Jobs</a>
+            </li>
+            <li class="nav__item">
+              <a class="nav__link" href="../About-Us.html">About</a>
+            </li>
+            <li class="nav__item">
+              <a class="nav__link" href="../Contact-Us.html">Contact</a>
+            </li>
+            <li class="nav__item">
+              <div class="login-register-second">
+                <a href="../Login-Register.html">Login/Register</a>
+              </div>
+            </li>
+            <li class="nav__item">
+              <a class="btn" href="#"></a>
+            </li>
+          </ul>
+        </nav>
+        <div class="hamburger-second">
+          <div class="bar-second"></div>
+          <div class="bar-second"></div>
+          <div class="bar-second"></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="all-job-application">
+      <div class="all-content">
+        <!--EIKONA DEN DOULVEIE PALI EDW -->
+        <img src="../Images/Logos/circle10.png" />
+        <div class="context">
+          <h3>Front-End Developer</h3>
+          <div class="context-more">
+            <span class="material-symbols-outlined"> business_center </span>
+            <p>Development</p>
+            <span class="material-symbols-outlined"> location_on </span>
+            <p>Brazil</p>
+            <span class="material-symbols-outlined"> schedule </span>
+            <p>October 2, 2024</p>
+            <span class="material-symbols-outlined"> payments </span>
+            <p>$55,000</p>
+          </div>
+          <div class="part-all">
+            <div class="part-time">
+              <p>Intership</p>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="app-end">
+        <p>Application Ends: <strong> May 1, 2026</strong></p>
+        <!--PRPEI NA FTIA3E ENA APLY YOUR CV KOUTAKI POU 8A ANEVASEI O ALLOS TO CV TOU KAI 9A EXEI APO KATW KAI PRIGRAFEI  ACCPETS TERMS KAI APLY JOB....KAI MALLON OPOTE O ALLOS PATAEI APPLY STO KOUTI TO MIKRO OXI STO KOUTAKI TO MEGALO UA PREPEI AN GRAFEI APPLIED...-->
+        <a href="#">
+          <div class="apply-container">
+            <h4>Apply Now</h4>
+          </div>
+        </a>
+      </div>
+    </div>
+    <div class="job-apply-overlay" id="jobApplyOverlay">
+        <div class="job-apply-modal">
+          <span class="close-btn" id="closeModal">×</span>
+          <h2>Apply for this job</h2>
+
+          <label for="fileInput" class="upload-box">
+            <span id="uploadBoxPrompt">Upload CV (doc, docx, pdf) <span style="color: red">*</span></span>
+            <div class="file-name" id="fileName"></div>
+          </label>
+          <input type="file" id="fileInput" accept=".doc,.docx,.pdf" />
+          <textarea
+            class="message-box"
+            placeholder="Message *"
+            required
+          ></textarea>
+
+          <div class="terms">
+            <input type="checkbox" id="terms" />
+            <label for="terms">
+              You accept our <a href="../Terms.html">Terms and Conditions</a>
+              and <a href="../Terms.html">Privacy Policy</a>
+              <span style="color: red">*</span>
+            </label>
+          </div>
+
+          <button class="apply-btn" disabled>Apply Job</button>
+        </div>
+
+        <div
+          id="successMessage"
+          class="success-message2"
+          style="display: none; font-size: 0.95rem"
+        >
+          You successfully applied for the job!
+        </div>
+      </div>
+    </div>
+
+    <div class="all-job-content-info">
+      <div class="description-info">
+        <h4>Job Description</h4>
+        <br />
+        <p>
+          As a Front End Developer Intern, you will work within a Product
+          Delivery Team fused with UX, engineering, product and data talent. You
+          will help the team build interactive interfaces that solve business
+          challenges for<br />
+          our clients. We work with a number of Tier 1 companies on building
+          web-based applications across various domains.<br />This role is ideal
+          if you are looking to launch your career in the Front-End or Web
+          Development field.
+        </p>
+        <br />
+
+        <h4>Key Responsibilities</h4>
+        <br />
+        <li>
+          Be involved in every step of the development cycle from planning to
+          implementation and testing.
+        </li>
+        <li>
+          Work with designers, product managers and senior developers to assist
+          in building the Front-End
+        </li>
+        <li>
+          Maintain consistency in design-to-code implementation and ensure that
+          UI matches design specifications.
+        </li>
+        <li>Contribute to coding tasks during development sprints.</li>
+        <li>
+          Participate in code reviews and team collaboration sessionsWrite,
+          update and maintain front-end components including HTML, CSS,
+          JavaScript and React elements.
+        </li>
+        <li>
+          Learn to make data-led decisions by working closely with the team to
+          gather feedback and implement improvements.
+        </li>
+        <li>
+          Build responsive user interfaces and understand that reusing standard
+          components enhances user experience
+        </li>
+        <li>
+          Present your progress to mentors or team leads during internship
+          reviews.
+        </li>
+        <br />
+        <h4>Skill & Experience</h4>
+        <br />
+        <li>
+          You are currently pursuing or have recently completed studies in
+          Computer Science or a related field.
+        </li>
+        <li>You have basic experience with HTML, CSS, and JavaScript</li>
+        <li>
+          You have some exposure to front-end frameworks – Think React, Vue or
+          Angular.
+        </li>
+        <li>You are familiar with Git, code editors and debugging tools</li>
+      </div>
+      <div class="overview">
+        <h4>Job Overview</h4>
+        <div class="date-posted">
+          <span class="material-symbols-outlined"> date_range </span>
+          <h6>Date Posted</h6>
+          <p>October 2, 2024</p>
+        </div>
+        <div class="location">
+          <span class="material-symbols-outlined"> location_on </span>
+          <h6>Location</h6>
+          <p>Brazil</p>
+        </div>
+        <div class="salary">
+          <span class="material-symbols-outlined"> payments </span>
+          <h6>Salary</h6>
+          <p>$55000 / Anually</p>
+        </div>
+
+        <div class="experience-level">
+          <span class="material-symbols-outlined"> person </span>
+          <h6>Experience Level</h6>
+          <p>Fresh</p>
+        </div>
+        <div class="career-level">
+          <span class="material-symbols-outlined"> altitude </span>
+          <h6>Career Level</h6>
+          <p>Internship</p>
+        </div>
+        <div class="all-jobl-maps">
+          <div class="jobl">
+            <h4>Job Location</h4>
+            <div class="maps">
+              <iframe
+                src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d786287.1726851553!2d-60.273102232908656!3d-3.311151051249608!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x926c1bc8b37647b7%3A0x2b485c9ff765a9cc!2sManaus%2C%20State%20of%20Amazonas%2C%20Brazil!5e0!3m2!1sen!2sgr!4v1754331831451!5m2!1sen!2sgr"
+                referrerpolicy="no-referrer-when-downgrade"
+                style="border-radius: 8px"
+              ></iframe>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="class-name"></div>
+
+    <div class="all-footer">
+      <div class="jobsnap-info">
+        <div class="logo-footer">
+          <a href="../Index.html">
+            <img src="../Images/Logos/cropped-transimage.png"
+          /></a>
+        </div>
+        <div class="jobsnap-info-p-h4">
+          <p>Call us</p>
+          <h4>123 456 7890</h4>
+        </div>
+        <div class="jobsnap-info-p">
+          <p>328 Queensberry Street, North Melbourne VIC</p>
+          <p>3051, Australia.</p>
+          <p>support@jobsnap.com</p>
+        </div>
+      </div>
+
+      <div class="about-us">
+        <h3>About Us</h3>
+        <a href="../Contact-Us.html"><span>Contact Us</span></a>
+        <br />
+        <a href="../About-Us.html"><span>About Us</span></a>
+        <br />
+        <a href="../Terms.html"><span>Terms</span></a>
+      </div>
+
+      <div class="mobile-apps">
+        <div class="mobile-context">
+          <h3>Mobile Apps</h3>
+          <p>Click and Get started in seconds</p>
+        </div>
+        <div class="downlaod-apps">
+          <a href="https://www.apple.com/store" target="_blank">
+          <div class="apple-store">
+            <i class="fa-brands fa-apple"></i>
+            <p>Download on the <br />Apple Store</p>
+          </div>
+          </a>
+          <a href="https://play.google.com/store/games?hl=en" target="_blank">
+          <div class="google-play">
+            <i class="fa-brands fa-google-play"></i>
+            <p>Get it on <br />Google Play</p>
+          </div>
+        </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="class-name"></div>
+    <div class="the-last">
+      <p>© 2020 JobSnap. All Right Reserved.</p>
+
+      <ul class="social-icons">
+        <li>
+          <a href="https://www.facebook.com" class="facebook" target="_blank"
+            ><i class="fab fa-facebook-f"></i
+          ></a>
+        </li>
+        <li>
+          <a href="https://www.x.com" class="twitter" target="_blank"
+            ><i class="fab fa-x-twitter"></i
+          ></a>
+        </li>
+        <li>
+          <a href="https://www.instagram.com" class="instagram" target="_blank"
+            ><i class="fab fa-instagram"></i
+          ></a>
+        </li>
+        <li>
+          <a href="https://www.linkedin.com" class="linkedin" target="_blank"
+            ><i class="fab fa-linkedin-in"></i
+          ></a>
+        </li>
+      </ul>
+    </div>
+   
+      <script defer src="../script.js"></script>
+
+  </body>
+</html>

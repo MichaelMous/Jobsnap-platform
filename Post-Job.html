@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JobSnap - Post/Edit Job</title>
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Jost:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Jost:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,350,0,0&icon_names=altitude,business_center,date_range,location_on,payments,person,schedule"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <script src="script.js"></script>
+
+    <style>
+      .spinner {
+        width: 16px;
+        height: 16px;
+        border: 2px solid rgba(255, 255, 255, 0.3);
+        border-radius: 50%;
+        border-top-color: #ffffff;
+        animation: spin 1s ease-in-out infinite;
+      }
+      @keyframes spin {
+        to {
+          transform: rotate(360deg);
+        }
+      }
+      .hidden {
+        display: none;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="bottom-bar">
+      <div class="bottom-bar__content-second">
+        <a href="Index.html" class="logo-index">
+          <img
+            class="logo__img-second"
+            src="Images/Logos/cropped-transimage.png"
+            alt="logo-index"
+          />
+        </a>
+        <nav class="nav-second">
+          <ul class="nav__list-second">
+            <li class="nav__item">
+              <a class="nav__link" href="Index.html">Home</a>
+            </li>
+            <li class="nav__item">
+              <a class="nav__link" href="Find-Jobs.html">Find Jobs</a>
+            </li>
+            <li class="nav__item">
+              <a class="nav__link" href="About-Us.html">About</a>
+            </li>
+            <li class="nav__item">
+              <a class="nav__link" href="Contact-Us.html">Contact</a>
+            </li>
+            <li class="nav__item">
+              <div class="login-register-second">
+                <a href="Login-Register.html">Login/Register</a>
+              </div>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+
+    <!-- HEADER -->
+    <div class="all-login">
+      <div class="login-register-container">
+        <h3 id="page-title">Post a New Job</h3>
+      </div>
+      <div class="login-register-context">
+        <a href="Index.html"><p>Home /</p></a>
+        <p id="breadcrumb-title">Post Job</p>
+      </div>
+    </div>
+
+    <!-- JOB POSTING FORM -->
+    <div
+      class="min-h-screen flex items-center justify-center py-12 px-4 sm:px-6 lg:px-8 relative mt-20"
+    >
+      <div
+        class="max-w-4xl w-full space-y-8 bg-white p-10 rounded-lg shadow-lg"
+        id="form-container"
+      >
+        <div>
+          <h2
+            id="form-header"
+            class="mt-6 text-center text-3xl font-extrabold text-gray-900 relative bottom-8"
+          >
+            Create a New Job Listing
+          </h2>
+          <p class="mt-2 text-center text-sm text-gray-600 relative bottom-9">
+            Fill out the details below to find your next great hire.
+          </p>
+        </div>
+        <form id="post-job-form" class="mt-8 space-y-6">
+          <div
+            class="rounded-md  -space-y-px grid grid-cols-1 md:grid-cols-2 gap-6"
+          >
+            <div>
+              <label for="job-title" class="font-medium text-gray-700"
+                >Job Title</label
+              >
+              <input
+                id="job-title"
+                name="job-title"
+                type="text"
+                required
+                class="appearance-none rounded-md relative block w-full px-3 py-3 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+                placeholder="e.g., Senior Web Developer"
+              />
+            </div>
+            <div>
+              <label for="company-name" class="font-medium text-gray-700"
+                >Company Name</label
+              >
+              <input
+                id="company-name"
+                name="company-name"
+                type="text"
+                required
+                class="appearance-none rounded-md relative block w-full px-3 py-3 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+                placeholder="e.g., JobSnap Inc."
+              />
+            </div>
+            <div>
+              <label for="location" class="font-medium text-gray-700"
+                >Location</label
+              >
+              <input
+                id="location"
+                name="location"
+                type="text"
+                required
+                class="appearance-none rounded-md relative block w-full px-3 py-3 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+                placeholder="e.g., New York, NY"
+              />
+            </div>
+            <div>
+              <label for="salary" class="font-medium text-gray-700"
+                >Salary</label
+              >
+              <input
+                id="salary"
+                name="salary"
+                type="text"
+                required
+                class="appearance-none rounded-md relative block w-full px-3 py-3 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+                placeholder="e.g., $120,000"
+              />
+            </div>
+            <div>
+              <label for="job-type" class="font-medium text-gray-700">Job Type</label>
+              <select id="job-type" name="job-type" class="block w-full px-3 py-3 border border-gray-300 bg-white rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                <option>Full Time</option>
+                <option>Part Time</option>
+                <option>Internship</option>
+              </select>
+            </div>
+
+            <div>
+              <label for="category" class="font-medium text-gray-700">Category</label>
+              <input id="category" name="category" type="text" required class="appearance-none rounded-md relative block w-full px-3 py-3 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm" placeholder="e.g., Development"/>
+            </div>
+
+            <div class="md:col-span-2">
+              <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <div>
+                  <label for="experience-level" class="font-medium text-gray-700">Experience Level</label>
+                  <select id="experience-level" name="experience-level" class="block w-full px-3 py-3 border border-gray-300 bg-white rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                    <option>Student</option>
+                    <option>Entry Level</option>
+                    <option>Mid Level</option>
+                    <option>Senior Level</option>
+                    <option>Manager</option>
+                  </select>
+                </div>
+                <div>
+                  <label for="career-level" class="font-medium text-gray-700">Career Level</label>
+                  <select id="career-level" name="career-level" class="block w-full px-3 py-3 border border-gray-300 bg-white rounded-md shadow-sm focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm">
+                    <option>Internship</option>
+                    <option>Junior</option>
+                    <option>Associate</option>
+                    <option>Senior</option>
+                    <option>Lead</option>
+                    <option>Manager</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+            
+          </div>
+
+          <div>
+            <label for="job-description" class="font-medium text-gray-700"
+              >Job Description</label
+            >
+            <textarea
+              id="job-description"
+              name="job-description"
+              rows="6"
+              required
+              class="appearance-none rounded-md relative block w-full px-3 py-2 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
+              placeholder="Describe the role and responsibilities..."
+            ></textarea>
+          </div>
+
+          <div>
+            <button
+              type="submit"
+              id="submit-job-button"
+              class="group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-medium rounded-md text-white bg-blue-600 hover:bg-blue-700 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500"
+            >
+              <span class="btn-text text-[16px]">Post Job</span>
+              <div class="spinner hidden ml-2"></div>
+            </button>
+          </div>
+          <div
+            id="success-message"
+            class="hidden text-center p-4 mb-4 text-sm text-green-700 bg-green-100 rounded-lg"
+            role="alert"
+          >
+          </div>
+        </form>
+      </div>
+      <div id="auth-message" class="hidden max-w-4xl w-full text-center">
+        <h2 class="text-2xl font-bold text-red-600">Access Denied</h2>
+        <p class="mt-4 text-gray-700">
+          You must be logged in as an employer to post or edit a job. Please
+          <a href="Login-Register.html" class="text-blue-600 hover:underline"
+            >log in</a
+          >.
+        </p>
+      </div>
+    </div>
+
+    <div class="ken12"></div>
+    <div class="class-name"></div>
+
+    <div class="all-footer">
+      <div class="jobsnap-info">
+        <div class="logo-footer">
+          <a href="Index.html">
+            <img src="Images/Logos/cropped-transimage.png"
+          /></a>
+        </div>
+        <div class="jobsnap-info-p-h4">
+          <p>Call us</p>
+          <h4>123 456 7890</h4>
+        </div>
+        <div class="jobsnap-info-p">
+          <p>328 Queensberry Street, North Melbourne VIC</p>
+          <p>3051, Australia.</p>
+          <p>support@jobsnap.com</p>
+        </div>
+      </div>
+
+      <div class="about-us">
+        <h3>About Us</h3>
+        <a href="Contact-Us.html"><span>Contact Us</span></a>
+        <br />
+        <a href="About-Us.html"><span>About Us</span></a>
+        <br />
+        <a href="Terms.html"><span>Terms</span></a>
+      </div>
+
+     <div class="mobile-apps">
+        <div class="mobile-context">
+          <h3>Mobile Apps</h3>
+          <p>Click and Get started in seconds</p>
+        </div>
+        <div class="downlaod-apps">
+          <a href="https://www.apple.com/store" target="_blank">
+          <div class="apple-store">
+            <i class="fa-brands fa-apple"></i>
+            <p>Download on the <br />Apple Store</p>
+          </div>
+          </a>
+          <a href="https://play.google.com/store/games?hl=en" target="_blank">
+          <div class="google-play">
+            <i class="fa-brands fa-google-play"></i>
+            <p>Get it on <br />Google Play</p>
+          </div>
+        </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="class-name"></div>
+
+    <div class="the-last">
+      <p>© 2020 JobSnap. All Right Reserved.</p>
+      <ul class="social-icons">
+        <li><a href="https://www.facebook.com" class="facebook" target="_blank"><i class="fab fa-facebook-f"></i></a></li>
+        <li><a href="https://www.x.com" class="twitter" target="_blank"><i class="fab fa-x-twitter"></i></a></li>
+        <li><a href="https://www.instagram.com" class="instagram" target="_blank"><i class="fab fa-instagram"></i></a></li>
+        <li><a href="https://www.linkedin.com" class="linkedin" target="_blank"><i class="fab fa-linkedin-in"></i></a></li>
+      </ul>
+    </div>
+
+   <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const formContainer = document.getElementById("form-container");
+        const authMessage = document.getElementById("auth-message");
+        const loggedInUser = JSON.parse(localStorage.getItem("loggedInUser"));
+
+        if (!loggedInUser || loggedInUser.type !== "employer") {
+          formContainer.classList.add("hidden");
+          authMessage.classList.remove("hidden");
+          return;
+        }
+
+        const form = document.getElementById("post-job-form");
+        const submitButton = document.getElementById("submit-job-button");
+        const btnText = submitButton.querySelector(".btn-text");
+        const spinner = submitButton.querySelector(".spinner");
+        const successMessage = document.getElementById("success-message");
+
+        
+        const titleInput = document.getElementById("job-title");
+        const companyInput = document.getElementById("company-name");
+        const locationInput = document.getElementById("location");
+        const salaryInput = document.getElementById("salary");
+        const typeInput = document.getElementById("job-type");
+        const categoryInput = document.getElementById("category");
+        const descriptionInput = document.getElementById("job-description");
+        const experienceInput = document.getElementById("experience-level");
+        const careerLevelInput = document.getElementById("career-level");
+
+        // Page title elements
+        const pageTitle = document.getElementById("page-title");
+        const breadcrumbTitle = document.getElementById("breadcrumb-title");
+        const formHeader = document.getElementById("form-header");
+
+        // Check for "edit" mode
+        const urlParams = new URLSearchParams(window.location.search);
+        const jobIdToEdit = urlParams.get("edit");
+        let isEditMode = false;
+        let allJobs = JSON.parse(localStorage.getItem("postedJobs")) || [];
+        let jobToEdit = null;
+
+        if (jobIdToEdit) {
+          jobToEdit = allJobs.find((job) => job.id === jobIdToEdit);
+          if (jobToEdit) {
+            isEditMode = true;
+            pageTitle.textContent = "Edit Job";
+            breadcrumbTitle.textContent = "Edit Job";
+            formHeader.textContent = "Update Your Job Listing";
+            btnText.textContent = "Update Job";
+
+            // Populate form with existing job data
+            titleInput.value = jobToEdit.title;
+            companyInput.value = jobToEdit.company;
+            locationInput.value = jobToEdit.location;
+            salaryInput.value = jobToEdit.salary;
+            typeInput.value = jobToEdit.type;
+            descriptionInput.value = jobToEdit.description;
+            
+            categoryInput.value = jobToEdit.category;
+            experienceInput.value = jobToEdit.experience;
+            careerLevelInput.value = jobToEdit.careerLevel;
+          }
+        }
+
+        if (!isEditMode) {
+            companyInput.value = loggedInUser.companyName || "";
+        }
+
+        form.addEventListener("submit", (event) => {
+          event.preventDefault();
+
+          btnText.textContent = isEditMode ? "Updating..." : "Posting...";
+          spinner.classList.remove("hidden");
+          submitButton.disabled = true;
+
+          const jobData = {
+            title: titleInput.value,
+            company: companyInput.value,
+            location: locationInput.value,
+            salary: salaryInput.value,
+            type: typeInput.value,
+            category: categoryInput.value,
+            description: descriptionInput.value,
+            experience: experienceInput.value,
+            careerLevel: careerLevelInput.value,
+            postedBy: loggedInUser.email,
+            logo: loggedInUser.avatar || null,
+          };
+
+          if (isEditMode) {
+            const jobIndex = allJobs.findIndex((job) => job.id === jobIdToEdit);
+            if (jobIndex !== -1) {
+              allJobs[jobIndex] = { ...allJobs[jobIndex], ...jobData };
+            }
+          } else {
+            const newJob = { ...jobData, id: "job_" + Date.now() };
+            allJobs.push(newJob);
+          }
+
+          localStorage.setItem("postedJobs", JSON.stringify(allJobs));
+
+          setTimeout(() => {
+            form.classList.add("hidden");
+            successMessage.textContent = `Job ${
+              isEditMode ? "updated" : "posted"
+            } successfully! Redirecting...`;
+            successMessage.classList.remove("hidden");
+
+            setTimeout(() => {
+              window.location.href = "Profile.html";
+            }, 2000);
+          }, 1500);
+        });
+      });
+    </script>
+  </body>
+</html>

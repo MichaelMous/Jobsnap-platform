@@ -1,0 +1,958 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JobSnap - My Profile</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Jost:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="script.js"></script>
+  </head>
+  <body>
+    <div class="bottom-bar">
+      <div class="bottom-bar__content-second">
+        <a href="Index.html" class="logo-index">
+          <img
+            class="logo__img-second"
+            src="Images/Logos/cropped-transimage.png"
+            alt="logo-index"
+          />
+        </a>
+        <nav class="nav-second">
+          <ul class="nav__list-second">
+            <li class="nav__item">
+              <a class="nav__link" href="Index.html">Home</a>
+            </li>
+            <li class="nav__item">
+              <a class="nav__link" href="Find-Jobs.html">Find Jobs</a>
+            </li>
+            <li class="nav__item">
+              <a class="nav__link" href="About-Us.html">About</a>
+            </li>
+            <li class="nav__item">
+              <a class="nav__link" href="Contact-Us.html">Contact</a>
+            </li>
+            <li class="nav__item">
+              <div class="login-register-second">
+                <a href="Login-Register.html">Login/Register</a>
+              </div>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+
+    <div class="all-login">
+      <div class="login-register-container">
+        <h3>My Profile</h3>
+      </div>
+      <div class="login-register-context">
+        <a href="Index.html"><p>Home /</p></a>
+        <p>My Profile</p>
+      </div>
+    </div>
+
+    <main
+      class="max-w-7xl mx-auto py-12 px-6"
+      style="font-family: 'Jost', sans-serif"
+    >
+      <div id="view-candidate-section" class="profile-container hidden">
+        <h2 class="profile-header">My Candidate Profile</h2>
+        <div
+          id="view-avatar-container"
+          class="profile-avatar-display-view hidden"
+        >
+          <img
+            id="view-avatar"
+            src="Images/Profiles/default-avatar.png"
+            alt="Profile Picture"
+            class="profile-avatar"
+          />
+        </div>
+        <div class="profile-grid">
+          <div>
+            <label>Full Name</label>
+            <p id="view-name">Not set</p>
+          </div>
+          <div>
+            <label>Email</label>
+            <p id="view-email">Not set</p>
+          </div>
+          <div>
+            <label>Phone Number</label>
+            <p id="view-phone">Not set</p>
+          </div>
+          <div>
+            <label>Gender</label>
+            <p id="view-gender">Not set</p>
+          </div>
+          <div>
+            <label>Age</label>
+            <p id="view-age">Not set</p>
+          </div>
+          <div>
+            <label>Qualification</label>
+            <p id="view-qualification">Not set</p>
+          </div>
+          <div>
+            <label>Experience Time</label>
+            <p id="view-experience">Not set</p>
+          </div>
+          <div>
+            <label>Languages</label>
+            <p id="view-languages">Not set</p>
+          </div>
+          <div>
+            <label>Salary Type</label>
+            <p id="view-salary-type">Not set</p>
+          </div>
+          <div>
+            <label>Salary ($)</label>
+            <p id="view-salary">Not set</p>
+          </div>
+          <div>
+            <label>Account Type</label>
+            <p id="view-usertype" class="capitalize">Not set</p>
+          </div>
+        </div>
+        <br />
+
+        <div id="view-resume-container" class="profile-grid-full-width"></div>
+        <div class="profile-actions">
+          <button id="edit-candidate-btn" class="btn btn-primary">
+            Edit Profile
+          </button>
+        </div>
+      </div>
+      
+      <div id="edit-candidate-section" class="profile-container hidden">
+        <h2 class="profile-header">Edit Your Candidate Profile</h2>
+        <form id="candidate-edit-form" class="profile-form">
+          <div class="profile-avatar-edit-container">
+            <img
+              id="edit-avatar"
+              src="Images/Profiles/default-avatar.png"
+              class="profile-avatar-edit"
+            />
+            <div class="avatar-buttons">
+              <button
+                type="button"
+                id="browse-avatar-btn"
+                class="btn btn-secondary"
+              >
+                Browse Photo
+              </button>
+              <button
+                type="button"
+                id="add-resume-btn"
+                class="btn btn-secondary"
+              >
+                Add Resume
+              </button>
+            </div>
+            <div id="edit-resume-list" class="resume-list-container"></div>
+            <input
+              type="file"
+              id="avatar-upload"
+              accept="image/*"
+              class="hidden"
+            />
+            <input
+              type="file"
+              id="resume-upload"
+              accept=".pdf,.doc,.docx"
+              class="hidden"
+            />
+            <button
+              type="button"
+              id="remove-avatar-btn"
+              class="btn btn-danger hidden"
+            >
+              Remove Photo
+            </button>
+          </div>
+          <div class="profile-grid">
+            <div class="form-group">
+              <label for="edit-name" class="form-label">Full Name</label
+              ><input type="text" id="edit-name" class="form-input" />
+            </div>
+            <div class="form-group">
+              <label for="edit-email" class="form-label">Email</label
+              ><input
+                type="email"
+                id="edit-email"
+                class="form-input"
+                readonly
+              />
+            </div>
+            <div class="form-group">
+              <label for="edit-phone" class="form-label">Phone Number</label
+              ><input type="tel" id="edit-phone" class="form-input" />
+            </div>
+            <div class="form-group">
+              <label for="edit-gender" class="form-label">Gender</label
+              ><select id="edit-gender" class="form-input">
+                <option>Male</option>
+                <option>Female</option>
+                <option>Other</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="edit-age" class="form-label">Age</label
+              ><select id="edit-age" class="form-input">
+                <option>18-24</option>
+                <option>25-34</option>
+                <option>35-44</option>
+                <option>45-54</option>
+                <option>55+</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="edit-qualification" class="form-label"
+                >Qualification</label
+              ><select id="edit-qualification" class="form-input">
+                <option>High School</option>
+                <option>Associate Degree</option>
+                <option>Bachelor's Degree</option>
+                <option>Master's Degree</option>
+                <option>Doctorate</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="edit-experience" class="form-label"
+                >Experience Time</label
+              ><select id="edit-experience" class="form-input">
+                <option>Less than 1 Year</option>
+                <option>1-2 Years</option>
+                <option>2-5 Years</option>
+                <option>5+ Years</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="edit-languages" class="form-label">Languages</label
+              ><input
+                type="text"
+                id="edit-languages"
+                class="form-input"
+                placeholder="e.g., English, Spanish"
+              />
+            </div>
+            <div class="form-group">
+              <label for="edit-salary-type" class="form-label"
+                >Salary Type</label
+              ><select id="edit-salary-type" class="form-input">
+                <option>Hourly</option>
+                <option>Monthly</option>
+                <option>Annually</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="edit-salary" class="form-label">Salary ($)</label
+              ><input
+                type="number"
+                id="edit-salary"
+                class="form-input"
+                placeholder="e.g., 50000"
+              />
+            </div>
+          </div>
+
+          <div class="form-actions">
+            <button type="submit" class="btn btn-save">Save Changes</button
+            ><button
+              type="button"
+              id="cancel-candidate-btn"
+              class="btn btn-cancel"
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+      
+      <div id="view-employer-section" class="profile-container hidden">
+        <h2 class="profile-header">My Employer Profile</h2>
+        <div
+          id="view-logo-container"
+          class="profile-avatar-display-view hidden"
+        >
+          <img
+            id="view-logo"
+            src="Images/Profiles/default-avatar.png"
+            alt="Company Logo"
+            class="profile-avatar"
+          />
+        </div>
+        <div class="profile-grid">
+          <div>
+            <label>Company Name</label>
+            <p id="view-company-name">Not set</p>
+          </div>
+          <div>
+            <label>Contact Email</label>
+            <p id="view-employer-email">Not set</p>
+          </div>
+          <div>
+            <label>Company Website</label>
+            <p id="view-website">Not set</p>
+          </div>
+          <div>
+            <label>Industry</label>
+            <p id="view-industry">Not set</p>
+          </div>
+          <div>
+            <label>Company Size</label>
+            <p id="view-company-size">Not set</p>
+          </div>
+          <div>
+            <label>Headquarters</label>
+            <p id="view-location">Not set</p>
+          </div>
+        </div>
+        <br />
+        <div>
+          <label style="color: #727272; font-size: 0.92em">Account Type</label>
+          <p id="view-employer-usertype" class="capitalize">Not set</p>
+        </div>
+
+        <br />
+        <div class="profile-grid-full-width">
+          <label style="color: #727272; font-size: 0.92em"
+            >Company Description</label
+          >
+          <p id="view-description">Not set</p>
+        </div>
+
+        <div class="profile-actions">
+          <button id="edit-employer-btn" class="btn btn-primary">
+            Edit Profile
+          </button>
+        </div>
+        
+        <div id="posted-jobs-section" class="mt-8 border-t border-gray-200 pt-8">
+            <h3 class="text-2xl font-semibold text-gray-800">Your Posted Jobs</h3>
+        </div>
+
+      </div>
+      
+      <div id="edit-employer-section" class="profile-container hidden">
+        <h2 class="profile-header">Edit Your Employer Profile</h2>
+        <form id="employer-edit-form" class="profile-form">
+          <div class="profile-avatar-edit-container">
+            <img
+              id="edit-logo"
+              src="Images/Profiles/default-avatar.png"
+              class="profile-avatar-edit"
+            />
+            <div class="avatar-buttons">
+              <button
+                type="button"
+                id="browse-logo-btn"
+                class="btn btn-secondary"
+              >
+                Browse Logo
+              </button>
+            </div>
+            <input
+              type="file"
+              id="logo-upload"
+              accept="image/*"
+              class="hidden"
+            />
+            <button
+              type="button"
+              id="remove-logo-btn"
+              class="btn btn-danger hidden"
+            >
+              Remove Logo
+            </button>
+          </div>
+          <div class="profile-grid">
+            <div class="form-group">
+              <label for="edit-company-name" class="form-label"
+                >Company Name</label
+              ><input type="text" id="edit-company-name" class="form-input" />
+            </div>
+            <div class="form-group">
+              <label for="edit-employer-email" class="form-label"
+                >Contact Email</label
+              ><input
+                type="email"
+                id="edit-employer-email"
+                class="form-input"
+                readonly
+              />
+            </div>
+            <div class="form-group">
+              <label for="edit-website" class="form-label"
+                >Company Website</label
+              ><input
+                type="url"
+                id="edit-website"
+                class="form-input"
+                placeholder="https://example.com"
+              />
+            </div>
+            <div class="form-group">
+              <label for="edit-industry" class="form-label">Industry</label
+              ><input
+                type="text"
+                id="edit-industry"
+                class="form-input"
+                placeholder="e.g., Technology"
+              />
+            </div>
+            <div class="form-group">
+              <label for="edit-company-size" class="form-label"
+                >Company Size</label
+              ><select id="edit-company-size" class="form-input">
+                <option>1-10 employees</option>
+                <option>11-50 employees</option>
+                <option>51-200 employees</option>
+                <option>201-1000 employees</option>
+                <option>1001+ employees</option>
+              </select>
+            </div>
+            <div class="form-group">
+              <label for="edit-location" class="form-label">Headquarters</label
+              ><input
+                type="text"
+                id="edit-location"
+                class="form-input"
+                placeholder="e.g., San Francisco, CA"
+              />
+            </div>
+          </div>
+          <div class="form-group profile-grid-full-width">
+            <label for="edit-description" class="form-label"
+              >Company Description</label
+            >
+            <textarea
+              id="edit-description"
+              class="form-input"
+              rows="4"
+            ></textarea>
+          </div>
+          <div class="form-actions">
+            <button type="submit" class="btn btn-save">Save Changes</button
+            ><button
+              type="button"
+              id="cancel-employer-btn"
+              class="btn btn-cancel"
+            >
+              Cancel
+            </button>
+          </div>
+        </form>
+      </div>
+    </main>
+
+    <div class="ken12"></div>
+    <div class="class-name"></div>
+
+    <div class="all-footer">
+      <div class="jobsnap-info">
+        <div class="logo-footer">
+          <a href="Index.html">
+            <img src="Images/Logos/cropped-transimage.png" alt="" />
+          </a>
+        </div>
+        <div class="jobsnap-info-p-h4">
+          <p>Call us</p>
+          <h4>123 456 7890</h4>
+        </div>
+        <div class="jobsnap-info-p">
+          <p>142 Victoria Street, South Yarra VIC</p>
+          <p>3051, Australia.</p>
+          <p>support@jobsnap.com</p>
+        </div>
+      </div>
+
+      <div class="about-us">
+        <h3>About Us</h3>
+        <a href="Contact-Us.html"><span>Contact Us</span></a>
+        <br />
+        <a href="About-Us.html"><span>About Us</span></a>
+        <br />
+        <a href="Terms.html"><span>Terms</span></a>
+      </div>
+
+      
+      <div class="mobile-apps">
+        <div class="mobile-context">
+          <h3>Mobile Apps</h3>
+          <p>Click and Get started in seconds</p>
+        </div>
+        <div class="downlaod-apps">
+          <a href="https://www.apple.com/store" target="_blank">
+          <div class="apple-store">
+            <i class="fa-brands fa-apple"></i>
+            <p>Download on the <br />Apple Store</p>
+          </div>
+          </a>
+          <a href="https://play.google.com/store/games?hl=en" target="_blank">
+          <div class="google-play">
+            <i class="fa-brands fa-google-play"></i>
+            <p>Get it on <br />Google Play</p>
+          </div>
+        </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="class-name"></div>
+    <div class="the-last">
+      <p>© 2020 JobSnap. All Right Reserved.</p>
+
+      <ul class="social-icons">
+        <li>
+          <a href="https://www.facebook.com" class="facebook" target="_blank"
+            ><i class="fab fa-facebook-f"></i
+          ></a>
+        </li>
+        <li>
+          <a href="https://www.x.com" class="twitter" target="_blank"
+            ><i class="fab fa-x-twitter"></i
+          ></a>
+        </li>
+        <li>
+          <a href="https://www.instagram.com" class="instagram" target="_blank"
+            ><i class="fab fa-instagram"></i
+          ></a>
+        </li>
+        <li>
+          <a href="https://www.linkedin.com" class="linkedin" target="_blank"
+            ><i class="fab fa-linkedin-in"></i
+          ></a>
+        </li>
+      </ul>
+    </div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", function () {
+        const DEFAULT_AVATAR = "Images/Profiles/default-avatar.png";
+
+        const loggedInUserString = localStorage.getItem("loggedInUser");
+        if (!loggedInUserString) {
+          document.querySelector("main").innerHTML =
+            '<h2 class="profile-header text-center">Please log in to view your profile.</h2>';
+          return;
+        }
+        const user = JSON.parse(loggedInUserString);
+
+        const candidateView = document.getElementById("view-candidate-section");
+        const candidateEdit = document.getElementById("edit-candidate-section");
+        const employerView = document.getElementById("view-employer-section");
+        const employerEdit = document.getElementById("edit-employer-section");
+
+        if (user.type === "employer") {
+          employerView.classList.remove("hidden");
+          setupEmployerProfile();
+          displayPostedJobs(user);
+        } else {
+          candidateView.classList.remove("hidden");
+          setupCandidateProfile();
+        }
+        
+        function displayPostedJobs(user) {
+            const jobsSection = document.getElementById('posted-jobs-section');
+            if (!jobsSection) return;
+
+            const allJobs = JSON.parse(localStorage.getItem("postedJobs")) || [];
+            const myJobs = allJobs.filter(job => job.postedBy === user.email);
+
+            let jobsHtml = '';
+            if (myJobs.length > 0) {
+                jobsHtml += '<ul id="job-list" class="mt-4 space-y-5">';
+                myJobs.forEach(job => {
+                    jobsHtml += `
+                        <li data-job-id="${job.id}" class="p-4 bg-gray-50 rounded-lg border border-gray-200 flex justify-between items-center">
+                            <div>
+                                <h4 class="text-lg font-bold text-blue-700">${job.title}</h4>
+                                <p class="text-sm text-gray-600">
+                                    <i class="fas fa-building mr-2"></i>${job.company} &nbsp; | &nbsp; 
+                                    <i class="fas fa-map-marker-alt mr-2"></i>${job.location} &nbsp; | &nbsp; 
+                                    <i class="fas fa-dollar-sign mr-2"></i>${job.salary}
+                                </p>
+                            </div>
+                            <div class="flex space-x-2">
+                                <button class="edit-job-btn text-blue-500 hover:text-blue-700" title="Edit Job"><i class="fas fa-pencil-alt"></i></button>
+                                <button class="delete-job-btn text-red-500 hover:text-red-700" title="Delete Job"><i class="fas fa-trash-alt"></i></button>
+                            </div>
+                        </li>
+                    `;
+                });
+                jobsHtml += "</ul>";
+            } else {
+                jobsHtml += `
+                    <div class="mt-6 text-center border-2 border-dashed border-gray-300 p-8 rounded-lg">
+                        <p class="text-gray-600">You haven't posted any jobs yet.</p>
+                        <a href="Post-Job.html" class="mt-4 inline-block bg-blue-600 text-white font-bold py-2 px-4 rounded hover:bg-blue-700 transition">
+                            Post Your First Job
+                        </a>
+                    </div>
+                `;
+            }
+            jobsSection.innerHTML += jobsHtml;
+            addJobActionListeners();
+        }
+        
+        function addJobActionListeners() {
+            const jobList = document.getElementById('job-list');
+            if (!jobList) return;
+
+            jobList.addEventListener('click', (event) => {
+                const button = event.target.closest('button');
+                if (!button) return;
+
+                const li = button.closest('li');
+                const jobId = li.dataset.jobId;
+
+                if (button.classList.contains('edit-job-btn')) {
+                    window.location.href = `Post-Job.html?edit=${jobId}`;
+                }
+
+                if (button.classList.contains('delete-job-btn')) {
+                    if (confirm('Are you sure you want to delete this job posting?')) {
+                        let allJobs = JSON.parse(localStorage.getItem("postedJobs")) || [];
+                        const updatedJobs = allJobs.filter(job => job.id !== jobId);
+                        localStorage.setItem('postedJobs', JSON.stringify(updatedJobs));
+                        
+                        li.remove();
+                        
+                        if(jobList.children.length === 0){
+                           const jobsSection = document.getElementById('posted-jobs-section');
+                           jobsSection.innerHTML = '<h3 class="text-2xl font-semibold text-gray-800">Your Posted Jobs</h3>';
+                           displayPostedJobs(JSON.parse(localStorage.getItem('loggedInUser')));
+                        }
+                    }
+                }
+            });
+        }
+
+
+        function setupCandidateProfile() {
+          const viewElements = {
+            avatar: document.getElementById("view-avatar"),
+            name: document.getElementById("view-name"),
+            email: document.getElementById("view-email"),
+            phone: document.getElementById("view-phone"),
+            gender: document.getElementById("view-gender"),
+            age: document.getElementById("view-age"),
+            qualification: document.getElementById("view-qualification"),
+            experience: document.getElementById("view-experience"),
+            languages: document.getElementById("view-languages"),
+            salaryType: document.getElementById("view-salary-type"),
+            salary: document.getElementById("view-salary"),
+            resumeContainer: document.getElementById("view-resume-container"),
+            usertype: document.getElementById("view-usertype"),
+          };
+          const editInputs = {
+            avatar: document.getElementById("edit-avatar"),
+            avatarUpload: document.getElementById("avatar-upload"),
+            removeAvatarBtn: document.getElementById("remove-avatar-btn"),
+            resumeUpload: document.getElementById("resume-upload"),
+            resumeList: document.getElementById("edit-resume-list"),
+            name: document.getElementById("edit-name"),
+            email: document.getElementById("edit-email"),
+            phone: document.getElementById("edit-phone"),
+            gender: document.getElementById("edit-gender"),
+            age: document.getElementById("edit-age"),
+            qualification: document.getElementById("edit-qualification"),
+            experience: document.getElementById("edit-experience"),
+            languages: document.getElementById("edit-languages"),
+            salaryType: document.getElementById("edit-salary-type"),
+            salary: document.getElementById("edit-salary"),
+          };
+          let tempResumes = [];
+
+          function renderResumeList(container, resumes, isEditable) {
+            container.innerHTML = "";
+            if (!resumes || resumes.length === 0) {
+              container.innerHTML = `<p class="${
+                isEditable ? "filename-display" : ""
+              }">No resumes uploaded.</p>`;
+              return;
+            }
+            const label = document.createElement("label");
+            label.className = "form-label";
+            label.textContent = "Uploaded Resumes";
+            container.appendChild(label);
+            resumes.forEach((resume) => {
+              const item = document.createElement("div");
+              item.className = isEditable ? "resume-item" : "resume-item-view";
+              let content = `<span class="filename-display">${resume.filename}</span>`;
+              if (isEditable) {
+                content += `<button type="button" class="resume-delete-btn" data-id="${resume.id}">&times;</button>`;
+              }
+              item.innerHTML = content;
+              container.appendChild(item);
+            });
+          }
+
+          function loadData() {
+            tempResumes = user.resumes
+              ? JSON.parse(JSON.stringify(user.resumes))
+              : [];
+            const avatarSrc = user.avatar || DEFAULT_AVATAR;
+            viewElements.avatar.src = avatarSrc;
+            document
+              .getElementById("view-avatar-container")
+              .classList.toggle("hidden", !user.avatar);
+            viewElements.name.textContent = user.name || "Not set";
+            viewElements.email.textContent = user.email;
+            viewElements.phone.textContent = user.phone || "Not set";
+            viewElements.gender.textContent = user.gender || "Not set";
+            viewElements.age.textContent = user.age || "Not set";
+            viewElements.qualification.textContent =
+              user.qualification || "Not set";
+            viewElements.experience.textContent = user.experience || "Not set";
+            viewElements.languages.textContent = user.languages || "Not set";
+            viewElements.salaryType.textContent = user.salaryType || "Not set";
+            viewElements.salary.textContent = user.salary
+              ? `$${user.salary}`
+              : "Not set";
+            viewElements.usertype.textContent = user.type; 
+            renderResumeList(viewElements.resumeContainer, user.resumes, false);
+
+            editInputs.avatar.src = avatarSrc;
+            editInputs.removeAvatarBtn.classList.toggle("hidden", !user.avatar);
+            editInputs.name.value = user.name || "";
+            editInputs.email.value = user.email;
+            editInputs.phone.value = user.phone || "";
+            editInputs.gender.value = user.gender || "Male";
+            editInputs.age.value = user.age || "18-24";
+            editInputs.qualification.value =
+              user.qualification || "High School";
+            editInputs.experience.value = user.experience || "Less than 1 Year";
+            editInputs.languages.value = user.languages || "";
+            editInputs.salaryType.value = user.salaryType || "Hourly";
+            editInputs.salary.value = user.salary || "";
+            renderResumeList(editInputs.resumeList, tempResumes, true);
+          }
+
+          document
+            .getElementById("edit-candidate-btn")
+            .addEventListener("click", () => {
+              candidateView.classList.add("hidden");
+              candidateEdit.classList.remove("hidden");
+            });
+          document
+            .getElementById("cancel-candidate-btn")
+            .addEventListener("click", () => {
+              candidateEdit.classList.add("hidden");
+              candidateView.classList.remove("hidden");
+              loadData();
+            });
+          document
+            .getElementById("browse-avatar-btn")
+            .addEventListener("click", () => editInputs.avatarUpload.click());
+          editInputs.avatarUpload.addEventListener("change", (event) => {
+            const file = event.target.files[0];
+            if (file) {
+              const reader = new FileReader();
+              reader.onload = (e) => {
+                editInputs.avatar.src = e.target.result;
+                editInputs.removeAvatarBtn.classList.remove("hidden");
+              };
+              reader.readAsDataURL(file);
+            }
+          });
+          editInputs.removeAvatarBtn.addEventListener("click", () => {
+            editInputs.avatar.src = DEFAULT_AVATAR;
+            editInputs.removeAvatarBtn.classList.add("hidden");
+          });
+          document
+            .getElementById("add-resume-btn")
+            .addEventListener("click", () => editInputs.resumeUpload.click());
+          editInputs.resumeUpload.addEventListener("change", (event) => {
+            const file = event.target.files[0];
+            if (file) {
+              tempResumes.push({ id: Date.now(), filename: file.name });
+              renderResumeList(editInputs.resumeList, tempResumes, true);
+            }
+            event.target.value = "";
+          });
+          editInputs.resumeList.addEventListener("click", (event) => {
+            if (event.target.classList.contains("resume-delete-btn")) {
+              const resumeId = Number(event.target.getAttribute("data-id"));
+              tempResumes = tempResumes.filter((r) => r.id !== resumeId);
+              renderResumeList(editInputs.resumeList, tempResumes, true);
+            }
+          });
+          document
+            .getElementById("candidate-edit-form")
+            .addEventListener("submit", (e) => {
+              e.preventDefault();
+              const currentUser = JSON.parse(
+                localStorage.getItem("loggedInUser")
+              );
+              let allUsers = JSON.parse(localStorage.getItem("users")) || [];
+              const userIndex = allUsers.findIndex(
+                (u) => u.email === currentUser.email
+              );
+              if (userIndex === -1) {
+                alert( "Error: Could not find your account in the main user list.");
+                return;
+              }
+              Object.assign(currentUser, {
+                name: editInputs.name.value,
+                phone: editInputs.phone.value,
+                gender: editInputs.gender.value,
+                age: editInputs.age.value,
+                qualification: editInputs.qualification.value,
+                experience: editInputs.experience.value,
+                languages: editInputs.languages.value,
+                salaryType: editInputs.salaryType.value,
+                salary: editInputs.salary.value,
+                resumes: tempResumes,
+              });
+              if (editInputs.avatar.src.includes(DEFAULT_AVATAR)) {
+                delete currentUser.avatar;
+              } else {
+                currentUser.avatar = editInputs.avatar.src;
+              }
+              allUsers[userIndex] = currentUser;
+              localStorage.setItem("loggedInUser", JSON.stringify(currentUser));
+              localStorage.setItem("users", JSON.stringify(allUsers));
+              window.location.reload();
+            });
+          loadData();
+        }
+
+        function setupEmployerProfile() {
+          const viewElements = {
+            logo: document.getElementById("view-logo"),
+            companyName: document.getElementById("view-company-name"),
+            email: document.getElementById("view-employer-email"),
+            website: document.getElementById("view-website"),
+            industry: document.getElementById("view-industry"),
+            companySize: document.getElementById("view-company-size"),
+            location: document.getElementById("view-location"),
+            description: document.getElementById("view-description"),
+            usertype: document.getElementById("view-employer-usertype"),
+          };
+          const editInputs = {
+            logo: document.getElementById("edit-logo"),
+            logoUpload: document.getElementById("logo-upload"),
+            removeLogoBtn: document.getElementById("remove-logo-btn"),
+            companyName: document.getElementById("edit-company-name"),
+            email: document.getElementById("edit-employer-email"),
+            website: document.getElementById("edit-website"),
+            industry: document.getElementById("edit-industry"),
+            companySize: document.getElementById("edit-company-size"),
+            location: document.getElementById("edit-location"),
+            description: document.getElementById("edit-description"),
+          };
+
+          function loadData() {
+            const logoSrc = user.avatar || DEFAULT_AVATAR;
+            viewElements.logo.src = logoSrc;
+            document
+              .getElementById("view-logo-container")
+              .classList.toggle("hidden", !user.avatar);
+            viewElements.companyName.textContent =
+              user.companyName || "Not set";
+            viewElements.email.textContent = user.email;
+            viewElements.website.textContent = user.website || "Not set";
+            viewElements.industry.textContent = user.industry || "Not set";
+            viewElements.companySize.textContent =
+              user.companySize || "Not set";
+            viewElements.location.textContent = user.location || "Not set";
+            viewElements.description.textContent =
+              user.description || "Not set";
+            viewElements.usertype.textContent = user.type; 
+
+            editInputs.logo.src = logoSrc;
+            editInputs.removeLogoBtn.classList.toggle("hidden", !user.avatar);
+            editInputs.companyName.value = user.companyName || "";
+            editInputs.email.value = user.email;
+            editInputs.website.value = user.website || "";
+            editInputs.industry.value = user.industry || "";
+            editInputs.companySize.value = user.companySize || "1-10 employees";
+            editInputs.location.value = user.location || "";
+            editInputs.description.value = user.description || "";
+          }
+
+          document
+            .getElementById("edit-employer-btn")
+            .addEventListener("click", () => {
+              employerView.classList.add("hidden");
+              employerEdit.classList.remove("hidden");
+            });
+          document
+            .getElementById("cancel-employer-btn")
+            .addEventListener("click", () => {
+              employerEdit.classList.add("hidden");
+              employerView.classList.remove("hidden");
+              loadData();
+            });
+          document
+            .getElementById("browse-logo-btn")
+            .addEventListener("click", () => editInputs.logoUpload.click());
+          editInputs.logoUpload.addEventListener("change", (event) => {
+            const file = event.target.files[0];
+            if (file) {
+              const reader = new FileReader();
+              reader.onload = (e) => {
+                editInputs.logo.src = e.target.result;
+                editInputs.removeLogoBtn.classList.remove("hidden");
+              };
+              reader.readAsDataURL(file);
+            }
+          });
+          editInputs.removeLogoBtn.addEventListener("click", () => {
+            editInputs.logo.src = DEFAULT_AVATAR;
+            editInputs.removeLogoBtn.classList.add("hidden");
+          });
+          document
+            .getElementById("employer-edit-form")
+            .addEventListener("submit", (e) => {
+              e.preventDefault();
+              const currentUser = JSON.parse(
+                localStorage.getItem("loggedInUser")
+              );
+              let allUsers = JSON.parse(localStorage.getItem("users")) || [];
+              const userIndex = allUsers.findIndex(
+                (u) => u.email === currentUser.email
+              );
+              if (userIndex === -1) {
+                alert("Error: Could not find your account in the main user list.");
+                return;
+              }
+              Object.assign(currentUser, {
+                companyName: editInputs.companyName.value,
+                website: editInputs.website.value,
+                industry: editInputs.industry.value,
+                companySize: editInputs.companySize.value,
+                location: editInputs.location.value,
+                description: editInputs.description.value,
+              });
+              if (editInputs.logo.src.includes(DEFAULT_AVATAR)) {
+                delete currentUser.avatar;
+              } else {
+                currentUser.avatar = editInputs.logo.src;
+              }
+              allUsers[userIndex] = currentUser;
+              localStorage.setItem("loggedInUser", JSON.stringify(currentUser));
+              localStorage.setItem("users", JSON.stringify(allUsers));
+              window.location.reload();
+            });
+          loadData();
+        }
+      });
+    </script>
+  </body>
+</html>
+

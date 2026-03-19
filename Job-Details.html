@@ -1,0 +1,427 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JobSnap - Job Details</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Jost:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@20,350,0,0&icon_names=altitude,business_center,date_range,location_on,payments,person,schedule"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="../style.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+      .all-job-content-info {
+        display: flex;
+        flex-wrap: wrap; 
+        gap: 2rem; 
+        column-gap: 100px;
+      }
+      .description-info {
+        flex: 3; 
+        min-width: 300px; 
+      }
+      .overview {
+        flex: 1; 
+        min-width: 320px; 
+      }
+      .hidden {
+        display: none;
+      }
+      /* Added styles for lists */
+      .description-info h4 {
+        margin-top: 2rem;
+        font-size: 1.25rem;
+        font-weight: 600;
+      }
+      .description-info ul {
+        list-style-type: disc;
+        padding-left: 1.5rem;
+        margin-top: 0.5rem;
+        display: flex;
+        flex-direction: column;
+        gap: 0.5rem;
+      }
+    </style>
+  </head>
+  <body data-job-id="">
+    <div class="bottom-bar">
+      <div class="bottom-bar__content-second">
+        <a href="../Index.html" class="logo-index">
+          <img
+            class="logo__img-second"
+            src="../Images/Logos/cropped-transimage.png"
+            alt="logo-index"
+          />
+        </a>
+        <nav class="nav-second">
+          <ul class="nav__list-second">
+            <li class="nav__item">
+              <a class="nav__link" href="../Index.html">Home</a>
+            </li>
+            <li class="nav__item">
+              <a class="nav__link" href="../Find-Jobs.html">Find Jobs</a>
+            </li>
+            <li class="nav__item">
+              <a class="nav__link" href="../About-Us.html">About</a>
+            </li>
+            <li class="nav__item">
+              <a class="nav__link" href="../Contact-Us.html">Contact</a>
+            </li>
+            <li class="nav__item">
+              <div class="login-register-second">
+                <a href="../Login-Register.html">Login/Register</a>
+              </div>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+
+    <div id="job-content-area">
+      </div>
+    
+    <div id="job-not-found" class="hidden text-center p-20">
+        <h2 class="text-3xl font-bold text-red-600">Job Not Found</h2>
+        <p class="mt-4 text-gray-700">The job you are looking for does not exist or may have been removed.</p>
+        <a href="../Find-Jobs.html" class="mt-6 inline-block bg-blue-600 text-white font-bold py-2 px-4 rounded hover:bg-blue-700 transition">
+            Back to Find Jobs
+        </a>
+    </div>
+
+
+    <div class="class-name"></div>
+
+    <div class="all-footer">
+      <div class="jobsnap-info">
+        <div class="logo-footer">
+          <a href="../Index.html">
+            <img src="../Images/Logos/cropped-transimage.png"
+          /></a>
+        </div>
+        <div class="jobsnap-info-p-h4">
+          <p>Call us</p>
+          <h4>123 456 7890</h4>
+        </div>
+        <div class="jobsnap-info-p">
+          <p>328 Queensberry Street, North Melbourne VIC</p>
+          <p>3051, Australia.</p>
+          <p>support@jobsnap.com</p>
+        </div>
+      </div>
+
+      <div class="about-us">
+        <h3>About Us</h3>
+        <a href="../Contact-Us.html"><span>Contact Us</span></a>
+        <br />
+        <a href="../About-Us.html"><span>About Us</span></a>
+        <br />
+        <a href="../Terms.html"><span>Terms</span></a>
+      </div>
+
+     <div class="mobile-apps">
+        <div class="mobile-context">
+          <h3>Mobile Apps</h3>
+          <p>Click and Get started in seconds</p>
+        </div>
+        <div class="downlaod-apps">
+          <a href="https://www.apple.com/store" target="_blank">
+          <div class="apple-store">
+            <i class="fa-brands fa-apple"></i>
+            <p>Download on the <br />Apple Store</p>
+          </div>
+          </a>
+          <a href="https://play.google.com/store/games?hl=en" target="_blank">
+          <div class="google-play">
+            <i class="fa-brands fa-google-play"></i>
+            <p>Get it on <br />Google Play</p>
+          </div>
+        </div>
+        </a>
+      </div>
+    </div>
+
+    <div class="class-name"></div>
+    <div class="the-last">
+      <p>© 2020 JobSnap. All Right Reserved.</p>
+      <ul class="social-icons">
+        <li><a href="https://www.facebook.com" class="facebook" target="_blank"><i class="fab fa-facebook-f"></i></a></li>
+        <li><a href="https://www.x.com" class="twitter" target="_blank"><i class="fab fa-x-twitter"></i></a></li>
+        <li><a href="https://www.instagram.com" class="instagram" target="_blank"><i class="fab fa-instagram"></i></a></li>
+        <li><a href="https://www.linkedin.com" class="linkedin" target="_blank"><i class="fab fa-linkedin-in"></i></a></li>
+      </ul>
+    </div>
+
+   <script>
+    document.addEventListener('DOMContentLoaded', () => {
+        const hardcodedJobs = {
+            'job1': { title: 'Assistant / Store Keeper', category: 'Customer Service', location: 'Florida', salary: '$40000', type: 'Part Time', logo: '../Images/Logos/circle4.jpg', description: 
+            `<br>As an Assistant Store Keeper, you will work within the store and inventory team aligned with supply, logistics, procurement and warehouse staff. You will help the team manage daily stock activities that support operational efficiency for our organization. We work with a number of internal teams on managing item issuance, tracking, and proper storage of materials and tools. This role is ideal if you are looking to grow your career within the inventory, logistics or warehouse operations domain. ` },
+            'job2': { title: 'Customer Support Specialist', category: 'Customer Service', location: 'Singapore', salary: '$45000', type: 'Part Time', logo: '../Images/Logos/circle7.jpg', description: `<br>As a Customer Support Specialist, you will work within a Global Support Team fused with service, communication, technical and data talent. You will help the team resolve customer queries that support satisfaction and retention for our clients.<br>We work with a number of industry leaders on building ticket-driven systems for issue resolution, feedback management and knowledge base growth. This role is ideal if you are looking to elevate your career into the Customer Experience or Client Success arenas.` },
+
+            'job3': { title: 'Financial Analyst', category: 'Acounting-Finance', location: 'Australia', salary: '$70000', type: 'Internship', logo: '../Images/Logos/circle8.png', description: 
+            `<br>As a Financial Analyst, you will work within a Global Finance Team fused with planning, reporting, budgeting and data talent. You will help the team generate key insights that solve financial challenges for our clients. We work with a number of industry leaders on building data-driven models for forecasting, cost control and performance analysis. This role is ideal if you are looking to elevate your career into the Corporate Finance or Strategic Planning arenas.` },
+
+            'job4': { title: 'Front-End Developer', category: 'Development', location: 'Brazil', salary: '$55000', type: 'Internship', logo: '../Images/Logos/circle10.png', description: 
+            `<br>As a Front End Developer Intern, you will work within a Product Delivery Team fused with UX, engineering, product and data talent. You will help the team build interactive interfaces that solve business challenges for our clients. We work with a number of Tier 1 companies on building web-based applications across various domains. This role is ideal if you are looking to launch your career in the Front-End or Web Development field.` },
+
+            'job5': { title: 'General Ledger Accountant', category: 'Acountant-Finance', location: 'London', salary: '$60000', type: 'Full Time', logo: '../Images/Logos/circle3.jpg', description: ` <br>As a General Ledger Accountant, you will work within a Financial Reporting Team fused with audit, accounting, finance and data talent. You will help the team manage core ledger entries that support financial reporting for our clients. We work with a number of Tier 1 enterprises on handling ledger-based operations for AP, AR and month-end closing workflows. This role is ideal if you are looking to segue your career into the Corporate Finance or Accounting Control arenas.` },
+
+            'job6': { title: 'Group Marketing Manager', category: 'Marketing', location: 'Chicago', salary: '$75000', type: 'Part Time', logo: '../Images/Logos/circle5.jpg', description: `<br>As a Group Marketing Manager, you will work within a Global Marketing Team fused with strategy, creative, digital and data talent. You will help the team craft compelling campaigns that solve branding challenges for our clients. We work with a number of industry leaders on building data-driven strategies for brand visibility, lead generation and customer engagement. This role is ideal if you are looking to elevate your career into the Marketing Strategy or Brand Leadership arenas.` },
+
+            'job7': { title: 'Healthcare Administrator', category: 'Healthcare', location: 'New York', salary: '$85000', type: 'Full Time', logo: '../Images/Logos/circle2.jpg', description: `<br>As a Healthcare Administrator, you will work within a Clinical Operations Team fused with medical, administrative, planning and data talent. You will help the team manage essential workflows that support patient care delivery for our facilities. We work with a number of Tier 1 hospitals on improving operational systems for scheduling, compliance and medical record workflows.This role is ideal if you are looking to segue your career into the Healthcare Management or Clinical Operations arenas`, urgent: true },
+
+            'job8': { title: 'HR Coordinator', category: 'Human-Resource', location: 'Chicago', salary: '$65000', type: 'Full Time', logo: '../Images/Logos/circle6.jpg', description:
+            `<br>As an HR Coordinator, you will work within a Global Human Resources Team fused with recruitment, employee relations, payroll and data talent. You will help the team support efficient HR processes that drive organizational success for our clients. We work with a number of industry leaders on building HR-driven strategies for onboarding, compliance and employee engagement. This role is ideal if you are looking to elevate your career into the HR Operations or People Management arenas.`}, 
+
+            'job9': { title: 'IT Project Lead', category: 'Project-Managment', location: 'Canada', salary: '$95000', type: 'Full Time', logo: '../Images/Logos/circle11.png', description: `<br>As an IT Project Lead, you will work within a cross-functional Tech & Product Team fused with engineering, design, operations and data talent. You will help the team deliver technology projects that solve operational and product challenges for our stakeholders. We work with a number of internal and external teams on implementing scalable, secure and timely software solutions. This role is ideal if you are looking to elevate your career into the Technology Delivery or Program Management arenas.` },
+
+            'job10': { title: 'Junior Graphic Designer (Web)', category: 'Design', location: 'Luxembourg', salary: '$50000', type: 'Full Time', logo: '../Images/Logos/circle1.jpg', description: `<br>As a Junior Graphic Designer, you will work within the design and creative team aligned with marketing, branding, digital and content staff. You will help the team create visual assets that support communication and branding goals for our organization. We work with a number of internal teams on developing design concepts, layouts, and graphics for print and digital use. This role is ideal if you are looking to grow your career within the graphic design, digital media or branding domain.`, urgent: true },
+
+            'job11': { title: 'UI/UX Designer', category: 'Design', location: 'Germany', salary: '$80000', type: 'Full Time', logo: '../Images/Logos/circle9.jpg', description: `<br>As a UI/UX Designer, you will work within a Product Design Team fused with research, creative, product and engineering talent. You will help the team craft intuitive experiences that solve usability challenges for our clients. We work with a number of industry leaders on building user-centered interfaces for web and mobile platforms. This role is ideal if you are looking to elevate your career into the User Experience or Interaction Design arenas.`, urgent: true },
+
+            'job12': { title: 'Vehicle Inspector', category: 'Automotive', location: 'Japan', salary: '$60000', type: 'Full Time', logo: '../Images/Logos/circle12.png', description: `<br>As a Vehicle Inspector, you will work within an Automotive Quality Control Team fused with mechanical, diagnostic, safety and compliance expertise. You will help the team ensure that all vehicles meet performance and safety standards for our clients. We work with a number of leading dealerships and fleet services on maintaining high inspection accuracy, compliance documentation, and customer confidence. This role is ideal if you are looking to elevate your career into the Automotive Quality or Fleet Management arenas.` }
+        };
+
+        // This object holds the EXTRA details for all the jobs.
+        const jobDetails = {
+            'job1': {
+                datePosted: "July 2, 2025", applicationEnds: "Dec 1, 2026", experience: "1 Year", careerLevel: "Others", mapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d7247621.02428844!2d-89.09435231584396!3d27.504186400134397!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x88c1766591562abf%3A0xf72e13d35bc74ed0!2sFlorida%2C%20USA!5e0!3m2!1sen!2sgr!4v1754157302922!5m2!1sen!2sgr",
+                responsibilities: ["Be involved in every step of the store operations cycle from receiving to binning, issuing, and regular stock inspections.","Work with Store Keepers, supervisors and supply teams to manage the Inventory","Maintain quality of the storage process and ensure that when items are issued or received they correctly match the documentation","Accurately update stock cards during daily item movement.","Contribute to item tagging activities involving team membersOrganize, record and label incoming stock including bin cards, logs, store registers and delivery sheets.","Ensure stock updates are data driven by maintaining accurate logs each shift, and work with the inventory team to conduct physical verification or cycle counts regularly.","Maintain proper shelf organization and understand that following standard operating procedures is better than improvising","Present daily stock activity reports to supervisors or team leads."],
+                skills: ["You have at least 1 years’ experience working as an Assistant Store Keeper.","You have experience using inventory tools or stock systems","You have some previous experience working in a warehouse setting – Think pallet racking, tags and item bins.","You are familiar using Excel and paper-based inventory logs"]
+            },
+            'job2': {
+                datePosted: "June 13, 2024", applicationEnds: "July 8, 2026", experience: "1 Year", careerLevel: "Others", mapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d255281.19051607934!2d103.67944044715053!3d1.3143378783688988!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x31da11238a8b9375%3A0x887869cf52abf5c4!2sSingapore!5e0!3m2!1sen!2sgr!4v1754330264332!5m2!1sen!2sgr",
+                responsibilities: ["Be involved in every step of the customer journey from inquiry to resolution and satisfaction follow-up.","Work with support agents, product teams and managers to improve the Customer Experience","Maintain quality of the support process and ensure that when cases are closed they accurately reflect the customer concerns.","Accurately log support KPIs during reporting sessions.","Contribute to help center sessions involving cross-functional teamsDevelop, iterate and maintain support materials including canned replies, FAQs, help articles, process maps and troubleshooting guides.","Ensure support responses are data led by identifying trends to review each quarter, and work with analysts in your team to plan CSAT reviews and response quality sessions.","Handle multi-channel support inquiries and understand that adopting consistent tone and process is better than improvising replies","Present your insights to the wider leadership at quarterly review sessions."],
+                skills: ["You have at least 1 years’ experience working as a Customer Support Specialist.","You have experience using Zendesk and CRM platforms","You have some previous experience working in a fast-paced environment – Think live chat queues.","You are familiar using Trello and support ticketing tools"]
+            },
+            'job3': {
+                datePosted: "March 20, 2024", applicationEnds: "May 9, 2026", experience: "3 Year", careerLevel: "Student", mapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d29734017.806078557!2d111.88543462056984!3d-24.532507115824025!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x2b2bfd076787c5df%3A0x538267a1955b1352!2sAustralia!5e0!3m2!1sen!2sgr!4v1754330835519!5m2!1sen!2sgr",
+                responsibilities: ["Be involved in every step of the reporting lifecycle from data gathering to analysis and presentation of findings.","Work with controllers, FP&A teams and business leads to drive the Financial Strategy","Maintain quality of the financial data and ensure that when reports are delivered they accurately reflect the company’s position.","Accurately forecast budget metrics during planning sessions.","Contribute to financial modeling with cross-functional teamsDevelop, iterate and maintain finance deliverables including variance reports, budget templates, forecast models, dashboard summaries and presentation decks.","Ensure analysis choices are data led by identifying assumptions to test each quarter, and work with analysts in your team to plan deep dives and scenario planning sessions.","Build accurate financial models and understand that adopting tested methodologies is better than using unvalidated projections","Present your findings to the wider leadership at quarterly review sessions."],
+                skills: ["You have at least 3 years’ experience working as a Financial Analyst.","You have experience using Excel and Power BI or Tableau","You have some previous experience working in a fast-paced environment – Think monthly forecasts and budget revisions.","You are familiar using ERP systems and planning tools"]
+            },
+             'job4': {
+                datePosted: "October 2, 2024", applicationEnds: "May 1, 2026", experience: "Fresh", careerLevel: "Internship", mapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d786287.1726851553!2d-60.273102232908656!3d-3.311151051249608!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x926c1bc8b37647b7%3A0x2b485c9ff765a9cc!2sManaus%2C%20State%20of%20Amazonas%2C%20Brazil!5e0!3m2!1sen!2sgr!4v1754331831451!5m2!1sen!2sgr",
+                responsibilities: ["Be involved in every step of the development cycle from planning to implementation and testing.","Work with designers, product managers and senior developers to assist in building the Front-End","Maintain consistency in design-to-code implementation and ensure that UI matches design specifications.","Contribute to coding tasks during development sprints.","Participate in code reviews and team collaboration sessionsWrite, update and maintain front-end components including HTML, CSS, JavaScript and React elements.","Learn to make data-led decisions by working closely with the team to gather feedback and implement improvements.","Build responsive user interfaces and understand that reusing standard components enhances user experience","Present your progress to mentors or team leads during internship reviews."],
+                skills: ["You are currently pursuing or have recently completed studies in Computer Science or a related field.","You have basic experience with HTML, CSS, and JavaScript","You have some exposure to front-end frameworks – Think React, Vue or Angular.","You are familiar with Git, code editors and debugging tools"]
+            },
+            'job5': {
+                datePosted: "March 10, 2024", applicationEnds: "Feb 8, 2026", experience: "3 Year", careerLevel: "Others", mapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d1462249.7850136738!2d-2.1139255178485157!3d51.71593077078758!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x47d8a00baf21de75%3A0x52963a5addd52a99!2sLondon%2C%20UK!5e0!3m2!1sen!2sgr!4v1754158132061!5m2!1sen!2sgr",
+                responsibilities: ["Be involved in every step of the month-end close cycle from journal entry posting to audit support and account reconciliation.","Work with FAs, controllers and audit teams to lead the Ledger Accounting","Maintain quality of the ledger process and ensure that when entries are posted to the system they accurately reflect the documentation.","Accurately estimate accruals during reporting sessions.","Contribute to ledger review sessions involving non-financeCreate, review and maintain GL documents including journal files, account mappings, closing checklists, variance analysis and reconciliation logs.","Ensure accounting choices are data led by identifying assumptions to test each quarter, and work with the auditors in your team to plan walkthrough and substantiation sessions.","Record error-free supporting journals and understand that adopting common accounting standards is better for accuracy than improvising entries","Present your reports to the wider finance team at monthly close sessions."],
+                skills: ["You have at least 3 years’ experience working as a General Ledger Accountant.","You have experience using SAP and Oracle or NetSuite","You have some previous experience working in a reporting environment – Think monthly close.","You are familiar using Excel and financial ERP tools in your workflow"]
+            },
+            'job6': {
+                datePosted: "June 20, 2024", applicationEnds: "May 18, 2026", experience: "2 Year", careerLevel: "Manager", mapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d190255.50232132766!2d-87.89668523577377!3d41.833848581665166!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x880e2c3cd0f4cbed%3A0xafe0a6ad09c0c000!2sChicago%2C%20IL%2C%20USA!5e0!3m2!1sen!2sgr!4v1754154609686!5m2!1sen!2sgr",
+                responsibilities: ["Be involved in every step of the campaign lifecycle from planning to execution and performance measurement.","Work with strategists, content teams and creative leads to drive the Marketing Strategy","Maintain quality of the brand message and ensure that when campaigns are launched they accurately reflect the business objectives.","Accurately forecast marketing KPIs during planning sessions.","Contribute to brainstorming sessions involving cross-functional teamsDevelop, iterate and maintain marketing deliverables including pitch decks, media plans, campaign calendars, brand guidelines and promotional assets.","Ensure campaign choices are data led by identifying assumptions to test each quarter, and work with analysts in your team to plan focus groups and customer feedback sessions.","Design impactful multi-channel strategies and understand that adopting proven marketing frameworks is better than experimenting blindly","Present your work to the wider leadership at quarterly review sessions."],
+                skills: ["You have at least 2 years’ experience working as a Group Marketing Manager.","You have experience using HubSpot and Google Analytics","You have some previous experience working in a fast-paced environment – Think multi-brand campaigns.","You are familiar using Trello and marketing automation tools"]
+            },
+            'job7': {
+                datePosted: "April 4, 2025", applicationEnds: "August 11, 2026", experience: "5 Year", careerLevel: "Manager", mapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d193596.26002807292!2d-74.14431242291673!3d40.69728463489569!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x89c24fa5d33f083b%3A0xc80b8f06e177fe62!2sNew%20York%2C%20NY%2C%20USA!5e0!3m2!1sen!2sgr!4v1754159078658!5m2!1sen!2sgr",
+                responsibilities: ["Be involved in every step of the healthcare admin cycle from scheduling to records handling and patient service coordination.","Work with nurses, physicians and admin teams to lead the Facility Operations","Maintain quality of the admin process and ensure that when tasks are executed they accurately follow the clinic's standard protocols.","Accurately log and track appointments during planning sessions.","Contribute to planning sessions involving non-clinicalCreate, organize and maintain admin deliverables including intake forms, duty rosters, compliance checklists, audit documents and policy manuals.","Ensure admin choices are data led by identifying assumptions to test each quarter, and work with the analysts in your team to plan quality reviews and compliance test sessions.","Manage organized and responsive systems and understand that adopting standard procedures is better for safety than making ad-hoc changes","Present your updates to the wider management at staff briefing sessions."],
+                skills: ["You have at least 5 years’ experience working as a Healthcare Administrator.","You have experience using EMR and scheduling systems like Epic","You have some previous experience working in a clinical setting – Think outpatient care.","You are familiar using Excel and healthcare compliance tools"]
+            },
+            'job8': {
+                datePosted: "June 1, 2024", applicationEnds: "May 8, 2026", experience: "2 Year", careerLevel: "Others", mapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d190255.50232132766!2d-87.89668523577377!3d41.833848581665166!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x880e2c3cd0f4cbed%3A0xafe0a6ad09c0c000!2sChicago%2C%20IL%2C%20USA!5e0!3m2!1sen!2sgr!4v1754154609686!5m2!1sen!2sgr",
+                responsibilities: ["Be involved in every step of the employee lifecycle from hiring to onboarding and performance management support.","Work with recruiters, HRBPs and department leads to support the HR Operations","Maintain quality of the HR documentation and ensure that when records are updated they accurately reflect the company policies.","Accurately track HR metrics during reporting sessions.","Contribute to coordination efforts involving cross-functional teamsDevelop, update and maintain HR deliverables including onboarding packs, interview logs, policy calendars, HR guidelines and training assets.","Ensure process changes are data led by identifying trends to review each quarter, and work with analysts in your team to plan survey results and feedback sessions.","Support consistent employee communication and understand that adopting structured HR practices is better than handling tasks reactively","Present your updates to the wider leadership at quarterly review sessions."],
+                skills: ["You have at least 2 years’ experience working as an HR Coordinator.","You have experience using BambooHR and Microsoft Excel","You have some previous experience working in a fast-paced environment – Think multiple hires per week.","You are familiar using Trello and HR management systems"]
+            },
+            'job9': {
+                datePosted: "June 6, 2024", applicationEnds: "May 30, 2026", experience: "5 Year", careerLevel: "Manager", mapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d4792325.652147596!2d-105.47952115550099!3d54.09142643277766!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x526de06f45e7b513%3A0x1c0f55f2abc1c768!2sManitoba%2C%20Canada!5e0!3m2!1sen!2sgr!4v1754332229930!5m2!1sen!2sgr",
+                responsibilities: ["Be involved in every step of the project lifecycle from scoping to execution and delivery oversight.","Work with engineers, business analysts and operations teams to drive the Technology Roadmap","Maintain quality of deliverables and ensure that when milestones are achieved they align with stakeholder expectations.","Accurately forecast project timelines and resource needs.","Contribute to sprint planning and retrospectives involving cross-functional teamsDevelop, iterate and maintain project assets including requirement logs, status trackers, risk registers and deployment checklists.","Ensure project planning is data driven by using KPIs and delivery metrics to guide priorities, and work with product leads in your team to monitor outcomes and progress.","Design practical solutions to complex delivery challenges and understand that applying best practices is better than building from scratch each time.","Present your work to the wider leadership at quarterly review sessions."],
+                skills: ["You have at least 5 years’ experience working as an IT Project Lead.","You have experience using Jira, Confluence and agile delivery tools","You have some previous experience working in a fast-paced environment – Think multiple stakeholder groups.","You are familiar using Gantt charts and project reporting dashboards"]
+            },
+            'job10': {
+                datePosted: "October 2, 2024", applicationEnds: "November 9, 2026", experience: "1 Year", careerLevel: "Others", mapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d329528.9071992505!2d5.803822426228836!3d49.81530869576149!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x479545b9ca212147%3A0x64db60f602d392ef!2sLuxembourg!5e0!3m2!1sen!2sgr!4v1754159570820!5m2!1sen!2sgr",
+                responsibilities: ["Be involved in every step of the design process from concept to final output, edits, and stakeholder feedback.","Work with designers, marketers and content teams to support the Creative","Maintain quality of the design assets and ensure that all files are properly formatted and aligned with brand guidelines","Accurately name and organize files during daily task updates.","Contribute to brainstorming activities involving team membersCreate, edit and export visual materials including social posts, flyers, brochures, presentation decks and icon sets.","Ensure design updates are feedback driven by reviewing client notes each round, and work with the creative team to improve layout consistency and visual hierarchy regularly.","Maintain proper file structures and understand that following brand standards is better than experimenting off-brand","Present initial drafts and revisions to supervisors or team leads."],
+                skills: ["You have at least 1 years’ experience working as a Junior Graphic Designer.","You have experience using Adobe Photoshop or Illustrator","You have some previous experience working in a design setting – Think social media posts, print layouts and brand kits.","You are familiar using cloud storage and design project folders"]
+            },
+            'job11': {
+                datePosted: "August 2, 2024", applicationEnds: "March 3, 2026", experience: "3 Year", careerLevel: "Others", mapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d5135196.510273859!2d5.176730428766848!3d51.06379333571141!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x479a721ec2b1be6b%3A0x75e85d6b8e91e55b!2sGermany!5e0!3m2!1sen!2sgr!4v1754331214052!5m2!1sen!2sgr",
+                responsibilities: ["Be involved in every step of the design lifecycle from research to prototyping and usability testing.","Work with product managers, developers and researchers to drive the UX Strategy","Maintain quality of the interface and ensure that when designs are implemented they accurately reflect user needs.","Accurately scope design tasks during sprint planning sessions.","Contribute to design thinking sessions involving cross-functional teamsDevelop, iterate and maintain design deliverables including wireframes, mockups, journey maps, design systems and interactive prototypes.","Ensure design decisions are data led by identifying usability issues to test each sprint, and work with the research team to conduct interviews and A/B testing.","Design responsive, accessible interfaces and understand that adopting established UX patterns is better than reinventing interactions","Present your work to the wider product team during sprint demos and review sessions."],
+                skills: ["You have at least 3 years’ experience working as a UI/UX Designer.","You have experience using Figma and Adobe XD or Sketch","You have some previous experience working in an agile environment – Think sprints, retros and product iterations.","You are familiar using Jira and modern design handoff tools"]
+            },
+            'job12': {
+                datePosted: "June 1, 2024", applicationEnds: "September 18, 2026", experience: "2 Year", careerLevel: "Others", mapUrl: "https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3282680.573434829!2d116.13224543660391!3d36.53620024853089!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x358fcd4735ab4f7f%3A0xd93a2e2370e1b364!2sShandong%2C%20China!5e0!3m2!1sen!2sgr!4v1754332535940!5m2!1sen!2sgr",
+                responsibilities: ["Be involved in every step of the inspection lifecycle from initial assessment to final reporting and quality checks.","Work with technicians, compliance staff and service managers to ensure vehicle safety and regulatory compliance.","Maintain quality and consistency of inspection reports to ensure they accurately reflect vehicle conditions.","Accurately forecast inspection timelines during daily planning sessions.","Contribute to team meetings involving cross-functional teamsDevelop, iterate and maintain inspection documentation including checklists, condition reports, service records, safety logs and compliance forms.","Ensure inspection processes are data led by identifying trends and collaborating with analysts to report recurring issues or vehicle performance concerns.","Design and follow structured inspection workflows and understand that adopting tested procedures is better than ad hoc evaluation methods.","Present your findings to the wider team at monthly quality assurance review sessions."],
+                skills: ["You have at least 2 years’ experience working as a Vehicle Inspector.","You have experience using vehicle diagnostic tools and inspection software","You have some previous experience working in a fast-paced environment – Think high-volume service centers.","You are familiar using mobile inspection apps and digital reporting systems"]
+            }
+        };
+
+        const urlParams = new URLSearchParams(window.location.search);
+        const jobId = urlParams.get('id');
+        const jobContentArea = document.getElementById('job-content-area');
+        const jobNotFoundDiv = document.getElementById('job-not-found');
+        
+        let jobData;
+        let extraDetails;
+
+        if (!jobId) {
+            jobContentArea.classList.add('hidden');
+            jobNotFoundDiv.classList.remove('hidden');
+            return;
+        }
+
+        if (jobId.startsWith('job_')) {
+            const allJobs = JSON.parse(localStorage.getItem('postedJobs')) || [];
+            jobData = allJobs.find(j => j.id === jobId);
+            if (jobData) {
+                jobData.logo = jobData.logo || jobData.companyLogo || `https://placehold.co/100x100/EFEFEF/A9A9A9?text=${jobData.company.charAt(0)}`;
+            }
+        } else {
+            jobData = hardcodedJobs[jobId];
+            extraDetails = jobDetails[jobId]; 
+        }
+
+        if (!jobData) {
+            jobContentArea.classList.add('hidden');
+            jobNotFoundDiv.classList.remove('hidden');
+            return;
+        }
+
+        document.body.setAttribute('data-job-id', jobId);
+        
+        const numericSalary = parseInt(String(jobData.salary).replace(/[^0-9]/g, ''), 10) || 'N/A';
+
+        const jobHtml = `
+            <div class="all-job-application">
+                <div class="all-content">
+                    <img src="${jobData.logo}" />
+                    <div class="context">
+                        <h3>${jobData.title}</h3>
+                        <div class="context-more">
+                            <span class="material-symbols-outlined"> business_center </span>
+                            <p>${jobData.category}</p>
+                            <span class="material-symbols-outlined"> location_on </span>
+                            <p>${jobData.location}</p>
+                            ${extraDetails && extraDetails.datePosted ? `
+                                <span class="material-symbols-outlined"> schedule </span>
+                                <p>${extraDetails.datePosted}</p>
+                            ` : ''}
+                            <span class="material-symbols-outlined"> payments </span>
+                            <p>$${numericSalary.toLocaleString()}</p>
+                        </div>
+                        <div class="part-all">
+                            <div class="part-time"><p>${jobData.type}</p></div>
+                            ${jobData.urgent ? `<div class="urgent"><p>Urgent</p></div>` : ''}
+                        </div>
+                    </div>
+                </div>
+                <div class="app-end">
+                     ${extraDetails && extraDetails.applicationEnds ? `<p>Application Ends: <strong>${extraDetails.applicationEnds}</strong></p>` : ''}
+                    <div class="apply-container">
+                        <h4>Apply Now</h4>
+                    </div>
+                </div>
+                <div class="job-apply-overlay" id="jobApplyOverlay">
+                    <div class="job-apply-modal">
+                    <span class="close-btn" id="closeModal">×</span>
+                    <h2>Apply for this job</h2>
+                    <label for="fileInput" class="upload-box">
+                        <span id="uploadBoxPrompt">Upload CV (doc, docx, pdf) <span style="color: red">*</span></span>
+                        <div class="file-name" id="fileName"></div>
+                    </label>
+                    <input type="file" id="fileInput" accept=".doc,.docx,.pdf" />
+                    <textarea class="message-box" placeholder="Message *" required></textarea>
+                    <div class="terms">
+                        <input type="checkbox" id="terms" />
+                        <label for="terms">
+                        You accept our <a href="../Terms.html">Terms and Conditions</a> and <a href="../Terms.html">Privacy Policy</a>
+                        <span style="color: red">*</span>
+                        </label>
+                    </div>
+                    <button class="apply-btn" disabled>Apply Job</button>
+                    </div>
+                    <div id="successMessage" class="success-message2" style="display: none; font-size: 0.95rem">
+                    You successfully applied for the job!
+                    </div>
+                </div>
+            </div>
+            <div class="all-job-content-info">
+                <div class="description-info">
+                    <h4>Job Description</h4>
+                    <p style="white-space: pre-wrap; overflow-wrap: break-word;">${jobData.description || 'No description provided.'}</p>
+                    
+                    ${extraDetails && extraDetails.responsibilities && extraDetails.responsibilities.length > 0 ? `
+                        <h4>Key Responsibilities</h4>
+                        <ul>
+                            ${extraDetails.responsibilities.map(item => `<li>${item}</li>`).join('')}
+                        </ul>
+                    ` : ''}
+
+                    ${extraDetails && extraDetails.skills && extraDetails.skills.length > 0 ? `
+                        <h4>Skill & Experience</h4>
+                        <ul>
+                            ${extraDetails.skills.map(item => `<li>${item}</li>`).join('')}
+                        </ul>
+                    ` : ''}
+                </div>
+                <div class="overview">
+                    <h4>Job Overview</h4>
+                    <div class="date-posted">
+                        <span class="material-symbols-outlined"> date_range </span>
+                        <h6>Date Posted</h6>
+                        <p>${extraDetails && extraDetails.datePosted ? extraDetails.datePosted : 'Recently'}</p>
+                    </div>
+                    <div class="location">
+                        <span class="material-symbols-outlined"> location_on </span>
+                        <h6>Location</h6>
+                        <p>${jobData.location}</p>
+                    </div>
+                    <div class="salary">
+                        <span class="material-symbols-outlined"> payments </span>
+                        <h6>Salary</h6>
+                        <p>${jobData.salary} / Anually</p>
+                    </div>
+
+                   ${(extraDetails && extraDetails.experience) || jobData.experience ? `
+                        <div class="experience-level">
+                            <span class="material-symbols-outlined"> person </span>
+                            <h6>Experience Level</h6>
+                            <p>${(extraDetails && extraDetails.experience) || jobData.experience}</p>
+                        </div>
+                    ` : ''}
+
+                    ${(extraDetails && extraDetails.careerLevel) || jobData.careerLevel ? `
+                        <div class="career-level">
+                            <span class="material-symbols-outlined"> altitude </span>
+                            <h6>Career Level</h6>
+                            <p>${(extraDetails && extraDetails.careerLevel) || jobData.careerLevel}</p>
+                        </div>
+                    ` : ''}
+
+                    ${extraDetails && extraDetails.mapUrl ? `
+                    <div class="all-jobl-maps">
+                        <div class="jobl">
+                            <h4>Job Location</h4>
+                            <div class="maps">
+                                <iframe
+                                    src="${extraDetails.mapUrl}"
+                                    style="border-radius: 8px"
+                                    referrerpolicy="no-referrer-when-downgrade"
+                                ></iframe>
+                            </div>
+                        </div>
+                    </div>
+                    ` : ''}
+                </div>
+            </div>
+        `;
+        
+        jobContentArea.innerHTML = jobHtml;
+    });
+</script>
+    <script src="../script.js"></script>
+  </body>
+</html>

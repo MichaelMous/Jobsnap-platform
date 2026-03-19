@@ -1,0 +1,1138 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>JobSnap - Find Jobs</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:ital,opsz,wght@0,14..32,100..900;1,14..32,100..900&family=Jost:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:opsz,wght,FILL,GRAD@24,300,0,0&icon_names=call,campaign,directions_car,drafts,group_search,health_and_safety,location_on,monitoring,payments,rocket,stylus_fountain_pen,support_agent,terminal"
+    />
+    <link
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/7.0.0/css/all.min.css"
+      rel="stylesheet"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"
+      integrity="sha512-SnH5WK+bZxgPHs44uWIX+LLJAJ9/2PkPKZ5QiAj6Ta86PD6Bpq+2A5qL/0U8fO3y5Q=="
+      crossorigin="anonymous"
+      referrerpolicy="no-referrer"
+    />
+    <link
+      rel="stylesheet"
+      href="https://cdnjs.cloudflare.com/ajax/libs/odometer.js/0.4.8/themes/odometer-theme-default.min.css"
+    />
+    <link rel="stylesheet" href="style.css" />
+    <script src="https://cdn.tailwindcss.com"></script>
+  </head>
+  <body>
+    <div class="bottom-bar">
+      <div class="bottom-bar__content-second">
+        <a href="Index.html" class="logo-index">
+          <img
+            class="logo__img-second"
+            src="Images/Logos/cropped-transimage.png"
+            alt="logo-index"
+          />
+        </a>
+        <nav class="nav-second">
+          <ul class="nav__list-second">
+            <li class="nav__item">
+              <a class="nav__link" href="Index.html">Home</a>
+            </li>
+            <li class="nav__item">
+              <a class="nav__link" href="Find-Jobs.html">Find Jobs</a>
+            </li>
+            <li class="nav__item">
+              <a class="nav__link" href="About-Us.html">About</a>
+            </li>
+            <li class="nav__item">
+              <a class="nav__link" href="Contact-Us.html">Contact</a>
+            </li>
+            <li class="nav__item">
+              <div class="login-register-second">
+                <a href="Login-Register.html">Login/Register</a>
+              </div>
+            </li>
+            <li class="nav__item">
+              <a class="btn" href="#"></a>
+            </li>
+          </ul>
+        </nav>
+      </div>
+    </div>
+    <div class="all-login1">
+      <div class="hire">
+        <h2>Hire people for your business</h2>
+        <p>Recruit top talent for your business</p>
+      </div>
+      <div
+        class="bg-white rounded-lg shadow-lg p-6 w-full max-w-6xl mx-auto relative top-5"
+      >
+        <form id="searchForm" class="flex items-center gap-4">
+          <div class="relative flex-1">
+            <span
+              class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400"
+            >
+              <i class="fas fa-search"></i>
+            </span>
+            <input
+              type="text"
+              id="keywords"
+              placeholder="Candidate title, keywords"
+              class="w-full pl-10 pr-4 py-2 focus:outline-none"
+            />
+          </div>
+          <div class="relative flex-1 border-l border-gray-300">
+            <span
+              class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 location-icon1"
+            >
+              <i class="fas fa-map-marker-alt"></i>
+            </span>
+            <div class="custom-dropdown-wrapper">
+              <div class="custom-dropdown-selected">City or postcode</div>
+              <ul class="custom-dropdown-list">
+                <li data-value="" class="selected">All Cities</li>
+                <li data-value="boston">Boston</li>
+                <li data-value="austin">Austin</li>
+                <li data-value="chicago">Chicago</li>
+                <li data-value="seattle">Seattle</li>
+                <li data-value="minneapolis">Minneapolis</li>
+                <li data-value="miami">Miami</li>
+                <li data-value="detroit">Detroit</li>
+                <li data-value="portland">Portland</li>
+              </ul>
+              <input type="hidden" name="location" id="location" value="" />
+            </div>
+            <span
+              class="absolute right-5 top-1/2 transform -translate-y-1/2 text-gray-400 caret-icon"
+            >
+              <i class="fas fa-caret-down"></i>
+            </span>
+          </div>
+          <div class="relative flex-1 border-l border-gray-300">
+            <div class="custom-dropdown-wrapper">
+              <span
+                class="absolute left-3 top-1/2 transform -translate-y-1/2 text-gray-400 briefcase-icon"
+              >
+                <i class="fas fa-briefcase"></i>
+              </span>
+              <div class="custom-dropdown-selected">All Categories</div>
+              <ul class="custom-dropdown-list">
+                <li data-value="" class="selected">All Categories</li>
+                <li data-value="accounting">Accounting / Finance</li>
+                <li data-value="marketing">Marketing</li>
+                <li data-value="design">Design</li>
+                <li data-value="development">Development</li>
+                <li data-value="hr">Human Resource</li>
+                <li data-value="pm">Project Management</li>
+                <li data-value="customer-service">Customer Service</li>
+                <li data-value="health">Health and Care</li>
+                <li data-value="automotive">Automotive Jobs</li>
+              </ul>
+              <input type="hidden" name="category" id="category" value="" />
+            </div>
+            <span
+              class="absolute right-5 top-1/2 transform -translate-y-1/2 text-gray-400 caret-icon"
+            >
+              <i class="fas fa-caret-down"></i>
+            </span>
+          </div>
+          <button
+            type="submit"
+            class="bg-blue-600 text-white mb-3 px-5 py-3 rounded-lg hover:bg-blue-700"
+          >
+            Find Candidates
+          </button>
+        </form>
+      </div>
+    </div>
+    <div
+      class="filter-section max-w-7xl mx-auto mt-5 flex justify-between left-7"
+    >
+      <div id="showing-results" class="text-lg font-medium text-gray-700">
+        Showing 1-9 of 12 results
+      </div>
+      <div class="flex gap-4 idk">
+        <div class="relative flex items-center">
+          <label for="sort-by" class="mr-2 text-gray-700">Sort by:</label>
+          <div class="sort-per-page-dropdown">
+            <div class="sort-per-page-selected">Newest</div>
+            <ul class="sort-per-page-list">
+              <li data-value="newest" class="selected">Newest</li>
+              <li data-value="oldest">Oldest</li>
+            </ul>
+            <input type="hidden" name="sort-by" id="sort-by" value="newest" />
+            <span class="text-gray-400 caret-icon2">
+              <i class="fas fa-caret-down"></i>
+            </span>
+          </div>
+        </div>
+        <div class="relative flex items-center">
+          <label for="per-page" class="mr-2 text-gray-700">Per Page:</label>
+          <div class="sort-per-page-dropdown">
+            <div class="sort-per-page-selected">9</div>
+            <ul
+              class="sort-per-page-list"
+              style="position: absolute; left: 20px"
+            >
+              <li data-value="9" class="selected">9</li>
+              <li data-value="all">All</li>
+            </ul>
+            <input type="hidden" name="per-page" id="per-page" value="9" />
+            <span class="text-gray-400 caret-icon2">
+              <i class="fas fa-caret-down"></i>
+            </span>
+          </div>
+        </div>
+      </div>
+    </div>
+    <div class="slider-container">
+      <div class="slider">
+        <div class="slide active">
+          <div class="all-candi">
+            <div class="first-cand1">
+              <div class="img-cnt">
+                <img src="Images/Profiles/f1.jpg" />
+              </div>
+              <div class="first-cand2">
+                <a href="Profiles-Resumes/Profile-One.html">
+                  <h3>Ariah Hebert</h3>
+                </a>
+                <p>Finance Manager</p>
+              </div>
+              <div class="sec-cand">
+                <div class="loc-cand">
+                  <span class="material-symbols-outlined">location_on</span>
+                  Boston, MA
+                </div>
+                <div class="money-cand">
+                  <span class="material-symbols-outlined">payments</span>
+                  $2000 / month
+                </div>
+              </div>
+              <div class="view-cand">
+                <a href="Profiles-Resumes/Profile-One.html">
+                  <p>View Profile</p>
+                </a>
+              </div>
+            </div>
+            <div class="first-cand1">
+              <div class="img-cnt">
+                <img src="Images/Profiles/f3.jpg" />
+              </div>
+              <div class="first-cand2">
+                <a href="Profiles-Resumes/Profile-Three.html">
+                  <h3>Brynleigh Tate</h3>
+                </a>
+                <p>Finance Manager</p>
+              </div>
+              <div class="sec-cand">
+                <div class="loc-cand">
+                  <span class="material-symbols-outlined">location_on</span>
+                  Chicago, IL
+                </div>
+                <div class="money-cand">
+                  <span class="material-symbols-outlined">payments</span>
+                  10$ / hour
+                </div>
+              </div>
+              <div class="view-cand">
+                <a href="Profiles-Resumes/Profile-Three.html">
+                  <p>View Profile</p>
+                </a>
+              </div>
+            </div>
+            <div class="first-cand1">
+              <div class="img-cnt">
+                <img src="Images/Profiles/f2.jpg" />
+              </div>
+              <div class="first-cand2">
+                <a href="Profiles-Resumes/Profile-Two.html">
+                  <h3>Eduardo Mora</h3>
+                </a>
+                <p>Graphic Designer</p>
+              </div>
+              <div class="sec-cand">
+                <div class="loc-cand">
+                  <span class="material-symbols-outlined">location_on</span>
+                  Austin, TX
+                </div>
+                <div class="money-cand">
+                  <span class="material-symbols-outlined">payments</span>
+                  $2500 / month
+                </div>
+              </div>
+              <div class="view-cand">
+                <a href="Profiles-Resumes/Profile-Two.html">
+                  <p>View Profile</p>
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="all-candi">
+            <div class="first-cand1">
+              <div class="img-cnt">
+                <img src="Images/Profiles/f5.jpg" />
+              </div>
+              <div class="first-cand2">
+                <a href="Profiles-Resumes/Profile-Five.html">
+                  <h3>Miller Ahmed</h3>
+                </a>
+                <p>Marketing Manager</p>
+              </div>
+              <div class="sec-cand">
+                <div class="loc-cand">
+                  <span class="material-symbols-outlined">location_on</span>
+                  Miami, FL
+                </div>
+                <div class="money-cand">
+                  <span class="material-symbols-outlined">payments</span>
+                  $4000 / month
+                </div>
+              </div>
+              <div class="view-cand">
+                <a href="Profiles-Resumes/Profile-Five.html">
+                  <p>View Profile</p>
+                </a>
+              </div>
+            </div>
+            <div class="first-cand1">
+              <div class="img-cnt">
+                <img src="Images/Profiles/f4.jpg" />
+              </div>
+              <div class="first-cand2">
+                <a href="Profiles-Resumes/Profile-Four.html">
+                  <h3>Jemma Flores</h3>
+                </a>
+                <p>Service Manage</p>
+              </div>
+              <div class="sec-cand">
+                <div class="loc-cand">
+                  <span class="material-symbols-outlined">location_on</span>
+                  Seattle, WA
+                </div>
+                <div class="money-cand">
+                  <span class="material-symbols-outlined">payments</span>
+                  32$ / hour
+                </div>
+              </div>
+              <div class="view-cand">
+                <a href="Profiles-Resumes/Profile-Four.html">
+                  <p>View Profile</p>
+                </a>
+              </div>
+            </div>
+            <div class="first-cand1">
+              <div class="img-cnt">
+                <img src="Images/Profiles/f6.jpg" />
+              </div>
+              <div class="first-cand2">
+                <a href="Profiles-Resumes/Profile-Six.html">
+                  <h3>Georgia Vang</h3>
+                </a>
+                <p>Human Resources</p>
+              </div>
+              <div class="sec-cand">
+                <div class="loc-cand">
+                  <span class="material-symbols-outlined">location_on</span>
+                  Minneapolis, MN
+                </div>
+                <div class="money-cand">
+                  <span class="material-symbols-outlined">payments</span>
+                  $25 / hour
+                </div>
+              </div>
+              <div class="view-cand">
+                <a href="Profiles-Resumes/Profile-Six.html">
+                  <p>View Profile</p>
+                </a>
+              </div>
+            </div>
+          </div>
+          <div class="all-candi">
+            <div class="first-cand1">
+              <div class="img-cnt">
+                <img src="Images/Profiles/f7.jpg" />
+              </div>
+              <div class="first-cand2">
+                <a href="Profiles-Resumes/Profile-Seven.html">
+                  <h3>Edmund Rush</h3>
+                </a>
+                <p>Automotive Technician</p>
+              </div>
+              <div class="sec-cand">
+                <div class="loc-cand">
+                  <span class="material-symbols-outlined">location_on</span>
+                  Detroit, MI
+                </div>
+                <div class="money-cand">
+                  <span class="material-symbols-outlined">payments</span>
+                  $2000 / month
+                </div>
+              </div>
+              <div class="view-cand">
+                <a href="Profiles-Resumes/Profile-Seven.html">
+                  <p>View Profile</p>
+                </a>
+              </div>
+            </div>
+            <div class="first-cand1">
+              <div class="img-cnt">
+                <img src="Images/Profiles/f8.jpg" />
+              </div>
+              <div class="first-cand2">
+                <a href="Profiles-Resumes/Profile-Eight.html">
+                  <h3>Liam Patel</h3>
+                </a>
+                <p>Health and Care</p>
+              </div>
+              <div class="sec-cand">
+                <div class="loc-cand">
+                  <span class="material-symbols-outlined">location_on</span>
+                  Portland, OR
+                </div>
+                <div class="money-cand">
+                  <span class="material-symbols-outlined">payments</span>
+                  40$ / hour
+                </div>
+              </div>
+              <div class="view-cand">
+                <a href="Profiles-Resumes/Profile-Eight.html">
+                  <p>View Profile</p>
+                </a>
+              </div>
+            </div>
+            <div class="first-cand1">
+              <div class="img-cnt">
+                <img src="Images/Profiles/f9.jpg" />
+              </div>
+              <div class="first-cand2">
+                <a href="Profiles-Resumes/Profile-Nine.html">
+                  <h3>Sofia Mendes</h3>
+                </a>
+                <p>Health and Care</p>
+              </div>
+              <div class="sec-cand">
+                <div class="loc-cand">
+                  <span class="material-symbols-outlined">location_on</span>
+                  Denver, CO
+                </div>
+                <div class="money-cand">
+                  <span class="material-symbols-outlined">payments</span>
+                  $3500 / month
+                </div>
+              </div>
+              <div class="view-cand">
+                <a href="Profiles-Resumes/Profile-Nine.html">
+                  <p>View Profile</p>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="slide">
+          <div class="all-candi">
+            <div class="first-cand1">
+              <div class="img-cnt">
+                <img src="Images/Profiles/f10.jpg" />
+              </div>
+              <div class="first-cand2">
+                <a href="Profiles-Resumes/Profile-Ten.html">
+                  <h3>Noah Kim</h3>
+                </a>
+                <p>Software Developer</p>
+              </div>
+              <div class="sec-cand">
+                <div class="loc-cand">
+                  <span class="material-symbols-outlined">location_on</span>
+                  Raleigh, NC
+                </div>
+                <div class="money-cand">
+                  <span class="material-symbols-outlined">payments</span>
+                  $5000 / month
+                </div>
+              </div>
+              <div class="view-cand">
+                <a href="Profiles-Resumes/Profile-Ten.html">
+                  <p>View Profile</p>
+                </a>
+              </div>
+            </div>
+            <div class="first-cand1">
+              <div class="img-cnt">
+                <img src="Images/Profiles/f11.jpg" />
+              </div>
+              <div class="first-cand2">
+                <a href="Profiles-Resumes/Profile-Eleven.html">
+                  <h3>Isabella Chen</h3>
+                </a>
+                <p>Customer Service</p>
+              </div>
+              <div class="sec-cand">
+                <div class="loc-cand">
+                  <span class="material-symbols-outlined">location_on</span>
+                  Phoenix, AZ
+                </div>
+                <div class="money-cand">
+                  <span class="material-symbols-outlined">payments</span>
+                  50$ / hour
+                </div>
+              </div>
+              <div class="view-cand">
+                <a href="Profiles-Resumes/Profile-Eleven.html">
+                  <p>View Profile</p>
+                </a>
+              </div>
+            </div>
+            <div class="first-cand1">
+              <div class="img-cnt">
+                <img src="Images/Profiles/f12.jpg" />
+              </div>
+              <div class="first-cand2">
+                <a href="Profiles-Resumes/Profile-Twelve.html">
+                  <h3>Ethan Brooks</h3>
+                </a>
+                <p>Project Manager</p>
+              </div>
+              <div class="sec-cand">
+                <div class="loc-cand">
+                  <span class="material-symbols-outlined">location_on</span>
+                  Atlanta, GA
+                </div>
+                <div class="money-cand">
+                  <span class="material-symbols-outlined">payments</span>
+                  $3000 / month
+                </div>
+              </div>
+              <div class="view-cand">
+                <a href="Profiles-Resumes/Profile-Twelve.html">
+                  <p>View Profile</p>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+        <div class="slide" id="all-slide" style="display: none">
+          <div class="all-candi">
+            <div class="first-cand1">
+              <div class="img-cnt">
+                <img src="Images/Profiles/f1.jpg" />
+              </div>
+              <div class="first-cand2">
+                <a href="Profiles-Resumes/Profile-One.html">
+                  <h3>Ariah Hebert</h3>
+                </a>
+                <p>Finance Manager</p>
+              </div>
+              <div class="sec-cand">
+                <div class="loc-cand">
+                  <span class="material-symbols-outlined">location_on</span>
+                  Boston, MA
+                </div>
+                <div class="money-cand">
+                  <span class="material-symbols-outlined">payments</span>
+                  $2000 / month
+                </div>
+              </div>
+              <div class="view-cand">
+                <a href="Profiles-Resumes/Profile-One.html">
+                  <p>View Profile</p>
+                </a>
+              </div>
+            </div>
+            <div class="first-cand1">
+              <div class="img-cnt">
+                <img src="Images/Profiles/f3.jpg" />
+              </div>
+              <div class="first-cand2">
+                <a href="Profiles-Resumes/Profile-Three.html">
+                  <h3>Brynleigh Tate</h3>
+                </a>
+                <p>Finance Manager</p>
+              </div>
+              <div class="sec-cand">
+                <div class="loc-cand">
+                  <span class="material-symbols-outlined">location_on</span>
+                  Chicago, IL
+                </div>
+                <div class="money-cand">
+                  <span class="material-symbols-outlined">payments</span>
+                  10$ / hour
+                </div>
+              </div>
+              <div class="view-cand">
+                <a href="Profiles-Resumes/Profile-Three.html">
+                  <p>View Profile</p>
+                </a>
+              </div>
+            </div>
+            <div class="first-cand1">
+              <div class="img-cnt">
+                <img src="Images/Profiles/f2.jpg" />
+              </div>
+              <div class="first-cand2">
+                <a href="Profiles-Resumes/Profile-Two.html">
+                  <h3>Eduardo Mora</h3>
+                </a>
+                <p>Graphic Designer</p>
+              </div>
+              <div class="sec-cand">
+                <div class="loc-cand">
+                  <span class="material-symbols-outlined">location_on</span>
+                  Austin, TX
+                </div>
+                <div class="money-cand">
+                  <span class="material-symbols-outlined">payments</span>
+                  $2500 / month
+                </div>
+              </div>
+              <div class="view-cand">
+                <a href="Profiles-Resumes/Profile-Two.html">
+                  <p>View Profile</p>
+                </a>
+              </div>
+            </div>
+            <div class="first-cand1">
+              <div class="img-cnt">
+                <img src="Images/Profiles/f5.jpg" />
+              </div>
+              <div class="first-cand2">
+                <a href="Profiles-Resumes/Profile-Five.html">
+                  <h3>Miller Ahmed</h3>
+                </a>
+                <p>Marketing Manager</p>
+              </div>
+              <div class="sec-cand">
+                <div class="loc-cand">
+                  <span class="material-symbols-outlined">location_on</span>
+                  Miami, FL
+                </div>
+                <div class="money-cand">
+                  <span class="material-symbols-outlined">payments</span>
+                  $4000 / month
+                </div>
+              </div>
+              <div class="view-cand">
+                <a href="Profiles-Resumes/Profile-Five.html">
+                  <p>View Profile</p>
+                </a>
+              </div>
+            </div>
+            <div class="first-cand1">
+              <div class="img-cnt">
+                <img src="Images/Profiles/f4.jpg" />
+              </div>
+              <div class="first-cand2">
+                <a href="Profiles-Resumes/Profile-Four.html">
+                  <h3>Jemma Flores</h3>
+                </a>
+                <p>Service Manage</p>
+              </div>
+              <div class="sec-cand">
+                <div class="loc-cand">
+                  <span class="material-symbols-outlined">location_on</span>
+                  Seattle, WA
+                </div>
+                <div class="money-cand">
+                  <span class="material-symbols-outlined">payments</span>
+                  32$ / hour
+                </div>
+              </div>
+              <div class="view-cand">
+                <a href="Profiles-Resumes/Profile-Four.html">
+                  <p>View Profile</p>
+                </a>
+              </div>
+            </div>
+            <div class="first-cand1">
+              <div class="img-cnt">
+                <img src="Images/Profiles/f6.jpg" />
+              </div>
+              <div class="first-cand2">
+                <a href="Profiles-Resumes/Profile-Six.html">
+                  <h3>Georgia Vang</h3>
+                </a>
+                <p>Human Resources</p>
+              </div>
+              <div class="sec-cand">
+                <div class="loc-cand">
+                  <span gång class="material-symbols-outlined"
+                    >location_on</span
+                  >
+                  Minneapolis, MN
+                </div>
+                <div class="money-cand">
+                  <span class="material-symbols-outlined">payments</span>
+                  $25 / hour
+                </div>
+              </div>
+              <div class="view-cand">
+                <a href="Profiles-Resumes/Profile-Six.html">
+                  <p>View Profile</p>
+                </a>
+              </div>
+            </div>
+            <div class="first-cand1">
+              <div class="img-cnt">
+                <img src="Images/Profiles/f7.jpg" />
+              </div>
+              <div class="first-cand2">
+                <a href="Profiles-Resumes/Profile-Seven.html">
+                  <h3>Edmund Rush</h3>
+                </a>
+                <p>Automotive Technician</p>
+              </div>
+              <div class="sec-cand">
+                <div class="loc-cand">
+                  <span class="material-symbols-outlined">location_on</span>
+                  Detroit, MI
+                </div>
+                <div class="money-cand">
+                  <span class="material-symbols-outlined">payments</span>
+                  $2000 / month
+                </div>
+              </div>
+              <div class="view-cand">
+                <a href="Profiles-Resumes/Profile-Seven.html">
+                  <p>View Profile</p>
+                </a>
+              </div>
+            </div>
+            <div class="first-cand1">
+              <div class="img-cnt">
+                <img src="Images/Profiles/f8.jpg" />
+              </div>
+              <div class="first-cand2">
+                <a href="Profiles-Resumes/Profile-Eight.html">
+                  <h3>Liam Patel</h3>
+                </a>
+                <p>Health and Care</p>
+              </div>
+              <div class="sec-cand">
+                <div class="loc-cand">
+                  <span class="material-symbols-outlined">location_on</span>
+                  Portland, OR
+                </div>
+                <div class="money-cand">
+                  <span class="material-symbols-outlined">payments</span>
+                  40$ / hour
+                </div>
+              </div>
+              <div class="view-cand">
+                <a href="Profiles-Resumes/Profile-Eight.html">
+                  <p>View Profile</p>
+                </a>
+              </div>
+            </div>
+            <div class="first-cand1">
+              <div class="img-cnt">
+                <img src="Images/Profiles/f9.jpg" />
+              </div>
+              <div class="first-cand2">
+                <a href="Profiles-Resumes/Profile-Nine.html">
+                  <h3>Sofia Mendes</h3>
+                </a>
+                <p>Health and Care</p>
+              </div>
+              <div class="sec-cand">
+                <div class="loc-cand">
+                  <span class="material-symbols-outlined">location_on</span>
+                  Denver, CO
+                </div>
+                <div class="money-cand">
+                  <span class="material-symbols-outlined">payments</span>
+                  $3500 / month
+                </div>
+              </div>
+              <div class="view-cand">
+                <a href="Profiles-Resumes/Profile-Nine.html">
+                  <p>View Profile</p>
+                </a>
+              </div>
+            </div>
+            <div class="first-cand1">
+              <div class="img-cnt">
+                <img src="Images/Profiles/f10.jpg" />
+              </div>
+              <div class="first-cand2">
+                <a href="Profiles-Resumes/Profile-Ten.html">
+                  <h3>Noah Kim</h3>
+                </a>
+                <p>Software Developer</p>
+              </div>
+              <div class="sec-cand">
+                <div class="loc-cand">
+                  <span class="material-symbols-outlined">location_on</span>
+                  Raleigh, NC
+                </div>
+                <div class="money-cand">
+                  <span class="material-symbols-outlined">payments</span>
+                  $5000 / month
+                </div>
+              </div>
+              <div class="view-cand">
+                <a href="Profiles-Resumes/Profile-Ten.html">
+                  <p>View Profile</p>
+                </a>
+              </div>
+            </div>
+            <div class="first-cand1">
+              <div class="img-cnt">
+                <img src="Images/Profiles/f11.jpg" />
+              </div>
+              <div class="first-cand2">
+                <a href="Profiles-Resumes/Profile-Eleven.html">
+                  <h3>Isabella Chen</h3>
+                </a>
+                <p>Customer Service</p>
+              </div>
+              <div class="sec-cand">
+                <div class="loc-cand">
+                  <span class="material-symbols-outlined">location_on</span>
+                  Phoenix, AZ
+                </div>
+                <div class="money-cand">
+                  <span class="material-symbols-outlined">payments</span>
+                  50$ / hour
+                </div>
+              </div>
+              <div class="view-cand">
+                <a href="Profiles-Resumes/Profile-Eleven.html">
+                  <p>View Profile</p>
+                </a>
+              </div>
+            </div>
+            <div class="first-cand1">
+              <div class="img-cnt">
+                <img src="Images/Profiles/f12.jpg" />
+              </div>
+              <div class="first-cand2">
+                <a href="Profiles-Resumes/Profile-Twelve.html">
+                  <h3>Ethan Brooks</h3>
+                </a>
+                <p>Project Manager</p>
+              </div>
+              <div class="sec-cand">
+                <div class="loc-cand">
+                  <span class="material-symbols-outlined">location_on</span>
+                  Atlanta, GA
+                </div>
+                <div class="money-cand">
+                  <span class="material-symbols-outlined">payments</span>
+                  $3000 / month
+                </div>
+              </div>
+              <div class="view-cand">
+                <a href="Profiles-Resumes/Profile-Twelve.html">
+                  <p>View Profile</p>
+                </a>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+      <div class="slider-nav">
+        <button class="nav-btn active" data-slide="0">1</button>
+        <button class="nav-btn" data-slide="1">2</button>
+      </div>
+    </div>
+    <div class="ken"></div>
+    <div class="class-name"></div>
+    <div class="all-footer">
+      <div class="jobsnap-info">
+        <div class="logo-footer">
+          <a href="Index.html">
+            <img src="Images/Logos/cropped-transimage.png" alt="" />
+          </a>
+        </div>
+        <div class="jobsnap-info-p-h4">
+          <p>Call us</p>
+          <h4>123 456 7890</h4>
+        </div>
+        <div class="jobsnap-info-p">
+          <p>142 Victoria Street, South Yarra VIC</p>
+          <p>3051, Australia.</p>
+          <p>support@jobsnap.com</p>
+        </div>
+      </div>
+      <div class="about-us">
+        <h3>About Us</h3>
+        <a href="Contact-Us.html"><span>Contact Us</span></a>
+        <br />
+        <a href="About-Us.html"><span>About Us</span></a>
+        <br />
+        <a href="Terms.html"><span>Terms</span></a>
+      </div>
+     <div class="mobile-apps">
+        <div class="mobile-context">
+          <h3>Mobile Apps</h3>
+          <p>Click and Get started in seconds</p>
+        </div>
+        <div class="downlaod-apps">
+          <a href="https://www.apple.com/store" target="_blank">
+          <div class="apple-store">
+            <i class="fa-brands fa-apple"></i>
+            <p>Download on the <br />Apple Store</p>
+          </div>
+          </a>
+          <a href="https://play.google.com/store/games?hl=en" target="_blank">
+          <div class="google-play">
+            <i class="fa-brands fa-google-play"></i>
+            <p>Get it on <br />Google Play</p>
+          </div>
+        </div>
+        </a>
+      </div>
+    </div>
+    <div class="class-name"></div>
+    <div class="the-last">
+      <p>© 2020 JobSnap. All Right Reserved.</p>
+      <ul class="social-icons">
+        <li>
+          <a href="https://www.facebook.com" class="facebook" target="_blank"
+            ><i class="fab fa-facebook-f"></i
+          ></a>
+        </li>
+        <li>
+          <a href="https://www.x.com" class="twitter" target="_blank"
+            ><i class="fab fa-x-twitter"></i
+          ></a>
+        </li>
+        <li>
+          <a href="https://www.instagram.com" class="instagram" target="_blank"
+            ><i class="fab fa-instagram"></i
+          ></a>
+        </li>
+        <li>
+          <a href="https://www.linkedin.com" class="linkedin" target="_blank"
+            ><i class="fab fa-linkedin-in"></i
+          ></a>
+        </li>
+      </ul>
+    </div>
+    <script>
+  document.addEventListener("DOMContentLoaded", () => {
+    const allCandidateCards = Array.from(
+      document.querySelectorAll(".first-cand1")
+    ).slice(0, 12);
+    const slider = document.querySelector(".slider");
+    const sliderNav = document.querySelector(".slider-nav");
+    const form = document.getElementById("searchForm");
+    const keywordsInput = document.getElementById("keywords");
+    const customWrappers = document.querySelectorAll(
+      ".custom-dropdown-wrapper"
+    );
+    const showingResults = document.getElementById("showing-results");
+    
+    const perPageSelected = document.querySelector("#per-page").parentElement.querySelector(".sort-per-page-selected");
+    const perPageInput = document.getElementById("per-page");
+
+    function performSearch() {
+      const keywordQuery = keywordsInput.value.toLowerCase().trim();
+      const locationQuery = document
+        .getElementById("location")
+        .value.toLowerCase();
+      const categoryQuery = document
+        .getElementById("category")
+        .value.toLowerCase();
+
+      const checkCategory = (title, category) => {
+        if (!category) return true;
+        title = title.toLowerCase();
+        switch (category) {
+          case "accounting": return title.includes("finance");
+          case "marketing": return title.includes("marketing");
+          case "design": return title.includes("design");
+          case "development": return title.includes("developer");
+          case "hr": return title.includes("human resources");
+          case "pm": return title.includes("project manager");
+          case "customer-service": return title.includes("service");
+          case "health": return title.includes("health");
+          case "automotive": return title.includes("automotive");
+          default: return false;
+        }
+      };
+
+      const matchedCandidates = allCandidateCards.filter((card) => {
+        const name = card.querySelector("h3").textContent.toLowerCase();
+        const title = card.querySelector("p").textContent.toLowerCase();
+        const location = card
+          .querySelector(".loc-cand")
+          .textContent.toLowerCase();
+        const keywordMatch = !keywordQuery || name.includes(keywordQuery) || title.includes(keywordQuery);
+        const locationMatch = !locationQuery || location.includes(locationQuery);
+        const categoryMatch = checkCategory(title, categoryQuery);
+        return keywordMatch && locationMatch && categoryMatch;
+      });
+
+      perPageSelected.textContent = 'All';
+      perPageInput.value = 'all';
+      
+      slider.innerHTML = "";
+      sliderNav.style.display = "none";
+
+      if (matchedCandidates.length > 0) {
+        const resultsSlide = document.createElement("div");
+        resultsSlide.className = "slide active";
+        for (let i = 0; i < matchedCandidates.length; i += 3) {
+          const row = document.createElement("div");
+          row.className = "all-candi";
+          const candidatesInRow = matchedCandidates.slice(i, i + 3);
+          candidatesInRow.forEach((candidate) => row.appendChild(candidate));
+          resultsSlide.appendChild(row);
+        }
+        slider.appendChild(resultsSlide);
+        slider.appendChild(allSlide); 
+      }
+      showingResults.textContent = `Showing ${matchedCandidates.length} of 12 results`;
+    }
+    
+    form.addEventListener("submit", (e) => {
+      e.preventDefault();
+      performSearch();
+    });
+    keywordsInput.addEventListener("input", performSearch);
+
+    const locationWrapper = customWrappers[0];
+    const locationSelected = locationWrapper.querySelector(".custom-dropdown-selected");
+    const locationList = locationWrapper.querySelector(".custom-dropdown-list");
+    const locationItems = locationList.querySelectorAll("li");
+    const locationInput = document.getElementById("location");
+    locationSelected.addEventListener("click", () => { locationWrapper.classList.toggle("active"); categoryWrapper.classList.remove("active"); });
+    locationItems.forEach((item) => {
+      item.addEventListener("click", () => {
+        locationSelected.textContent = item.textContent;
+        locationInput.value = item.getAttribute("data-value");
+        locationItems.forEach((i) => i.classList.remove("selected"));
+        item.classList.add("selected");
+        locationWrapper.classList.remove("active");
+        performSearch();
+      });
+    });
+    const categoryWrapper = customWrappers[1];
+    const categorySelected = categoryWrapper.querySelector(".custom-dropdown-selected");
+    const categoryList = categoryWrapper.querySelector(".custom-dropdown-list");
+    const categoryItems = categoryList.querySelectorAll("li");
+    const categoryInput = document.getElementById("category");
+    categorySelected.addEventListener("click", () => { categoryWrapper.classList.toggle("active"); locationWrapper.classList.remove("active"); });
+    categoryItems.forEach((item) => {
+      item.addEventListener("click", () => {
+        categorySelected.textContent = item.textContent;
+        categoryInput.value = item.getAttribute("data-value");
+        categoryItems.forEach((i) => i.classList.remove("selected"));
+        item.classList.add("selected");
+        categoryWrapper.classList.remove("active");
+        performSearch();
+      });
+    });
+    const sortPerPageWrappers = document.querySelectorAll(".sort-per-page-dropdown");
+    sortPerPageWrappers.forEach((wrapper) => {
+      const selected = wrapper.querySelector(".sort-per-page-selected");
+      const list = wrapper.querySelector(".sort-per-page-list");
+      const items = list.querySelectorAll("li");
+      selected.addEventListener("click", () => wrapper.classList.toggle("active"));
+      wrapper.querySelector(".caret-icon2")?.addEventListener("click", () => wrapper.classList.toggle("active"));
+      items.forEach((item) => {
+        item.addEventListener("click", () => {
+          selected.textContent = item.textContent;
+          wrapper.querySelector("input[type='hidden']").value = item.getAttribute("data-value");
+          wrapper.classList.remove("active");
+          const event = new Event("change", { bubbles: true });
+          wrapper.querySelector("input[type='hidden']").dispatchEvent(event);
+        });
+      });
+    });
+    document.addEventListener("click", (e) => {
+      if (!e.target.closest(".custom-dropdown-wrapper") && !e.target.closest(".sort-per-page-dropdown")) {
+        customWrappers.forEach((wrapper) => wrapper.classList.remove("active"));
+        sortPerPageWrappers.forEach((wrapper) => wrapper.classList.remove("active"));
+      }
+    });
+
+    const sortBy = document.getElementById("sort-by");
+    const perPage = document.getElementById("per-page");
+    const allSlide = document.getElementById("all-slide");
+    let slides = document.querySelectorAll(".slider > .slide:not(#all-slide)");
+    let currentSlide = 0;
+
+    function showSlide(index) {
+      slides.forEach((slide, i) => {
+        slide.style.display = i === index ? "block" : "none";
+        slide.classList.toggle("active", i === index);
+      });
+      navButtons.forEach((btn, i) => btn.classList.toggle("active", i === index));
+      const profilesOnPage = slides[index] ? slides[index].querySelectorAll('.first-cand1').length : 0;
+      const start = index * 9 + 1;
+      const end = start + profilesOnPage - 1;
+      showingResults.textContent = `Showing ${start}-${end > 12 ? 12 : end} of 12 results`;
+    }
+    
+    perPage.addEventListener("change", () => {
+        if (perPage.value === "all") {
+            
+            slides.forEach((slide) => (slide.style.display = "none"));
+            allSlide.style.display = "block";
+            sliderNav.style.display = "none";
+            showingResults.textContent = `Showing 1-12 of 12 results`;
+        } else {
+            
+            slider.innerHTML = "";
+
+            const slide1 = document.createElement("div");
+            slide1.className = "slide";
+            const slide2 = document.createElement("div");
+            slide2.className = "slide";
+
+            allCandidateCards.forEach((card, i) => {
+                const targetSlide = i < 9 ? slide1 : slide2;
+                if (targetSlide.lastChild === null || targetSlide.lastChild.children.length === 3) {
+                    const row = document.createElement("div");
+                    row.className = "all-candi";
+                    targetSlide.appendChild(row);
+                }
+                targetSlide.lastChild.appendChild(card);
+            });
+            
+            slider.appendChild(slide1);
+            slider.appendChild(slide2);
+            slider.appendChild(allSlide); 
+
+            slides = document.querySelectorAll(".slider > .slide:not(#all-slide)");
+            
+            sliderNav.style.display = "flex";
+            showSlide(0);
+        }
+    });
+    
+    sortBy.addEventListener("change", () => {
+        document.querySelectorAll(".all-candi").forEach((candi) => {
+            const profiles = Array.from(candi.querySelectorAll(".first-cand1"));
+            profiles.sort(() => Math.random() - 0.5); // Simple shuffle
+            candi.innerHTML = "";
+            profiles.forEach((profile) => candi.appendChild(profile));
+        });
+    });
+
+    const navButtons = document.querySelectorAll(".nav-btn");
+    navButtons.forEach((button, index) => {
+        button.addEventListener("click", () => {
+            currentSlide = index;
+            showSlide(currentSlide);
+        });
+    });
+
+    showSlide(currentSlide);
+  });
+</script>
+    <script defer src="script.js"></script>
+  </body>
+</html>
